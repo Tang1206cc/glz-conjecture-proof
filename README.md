@@ -1,17 +1,39 @@
 # A Computer-Assisted Proof of the Gessel–Lin–Zeng Conjecture
 
-**Author:** Ziyao Tang (唐梓耀) · [ORCID 0009-0001-8184-447X](https://orcid.org/0009-0001-8184-447X)  
-**Version:** 1.0.0 · **Date:** 2026-11-28 · **DOI:** [10.5281/zenodo.24627463](https://doi.org/10.5281/zenodo.24627463)
+**English** · [简体中文](README.zh-CN.md)
 
-This research preprint gives a computer-assisted proof of Conjecture 15 in Gessel, Lin, and Zeng, *Jacobi–Stirling polynomials and P-partitions*. For each $k\ge 1$ and $0\le i\le k$, the Jacobi–Stirling descent polynomial in the original normalization has only real zeros, with one simple zero at the origin and all other zeros strictly negative.
+**Ziyao Tang (唐梓耀) and Ming Ding (丁铭)** · Preprint, 28 November 2026 · [Ziyao Tang’s ORCID](https://orcid.org/0009-0001-8184-447X)
 
-The argument analyzes all real spectral parameters for total step count $N=2k-i\ge400$, uses hyperbolicity and real stability to extract the original polynomials, and covers the finite remainder with exact integer and outward-rounded interval certificates. The original manuscript is in Chinese. This release is a preprint and awaits external peer review.
+Gessel, Lin, and Zeng asked whether the descent polynomial for Jacobi–Stirling permutations with a fixed number of deletions has only real zeros. This preprint presents a computer-assisted proof of their Conjecture 15. For every $k\ge 1$ and $0\le i\le k$, the polynomial in the original normalization has a simple zero at the origin and all its other zeros are strictly negative. The manuscript is in Chinese and awaits external peer review. [Original paper, §5](https://arxiv.org/abs/1201.0622)
 
-- [完整证明 / Main proof](第十三轮/Gessel–Lin–Zeng%20猜想的完整证明.md)
-- [复核记录、重放命令与原始文献 / Audit, reproduction, and sources](第十三轮/复核记录与原始文献.md)
-- [Barnes separation and uniform phase signs](第十三轮/负轴快波的Barnes分离恒等式.md)
-- [GitHub public release](https://github.com/Tang1206cc/glz-conjecture-proof/releases/tag/v1.0.0)
+## Reading the proof
 
-Reproduction requires Python 3, `python-flint==0.9.0`, and `mpmath==1.3.0`. Run the commands listed in the audit from the extracted archive root. To validate the frozen archive, download the ZIP with the matching `SHA256SUMS.txt` and OpenTimestamps `.ots` receipt from the release.
+The [main manuscript](第十三轮/Gessel–Lin–Zeng%20猜想的完整证明.md) brings together two arguments. For total step count $N=2k-i\ge 400$, it counts roots along real spectral lines, then uses hyperbolicity and real stability to recover the descent polynomials. For $N<400$, one has $k\le 399$, so the stored certificates through $k=416$ cover the remaining cases.
 
-Copyright © 2026 Ziyao Tang (唐梓耀).
+| To examine | Start here |
+| --- | --- |
+| How the original polynomials are recovered and how the finite certificates are checked | [Reduction and finite certificates](第十三轮/原式归约与有限证书复核.md) |
+| How the positive and negative roots of the spectral polynomials are counted | [Positive-axis argument](第十三轮/正轴全参数证明复核.md) · [Barnes separation on the negative axis](第十三轮/负轴快波的Barnes分离恒等式.md) |
+| Which scripts reproduce the bounds and which sources the proof uses | [Verification commands and references](第十三轮/复核记录与原始文献.md) |
+
+## Reproduce a small case
+
+From the repository root, run the following in a macOS or Linux shell with Python 3. The dependencies are pinned in [requirements.txt](requirements.txt).
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python 第七轮/verify_negative_axis.py --through 9
+python 第十三轮/verify_barnes_half_radius.py
+```
+
+The first script reconstructs coefficients from the defining generating function and checks **54 polynomials** with **441 distinct negative roots** counted across them. The second checks the interval bounds in the Barnes argument, including a Gaussian error below `0.307784`. For the full finite replay and the other analytic bounds, follow the [verification commands](第十三轮/复核记录与原始文献.md).
+
+## Citation, archive and license
+
+Ziyao Tang and Ming Ding (2026). *A Computer-Assisted Proof of the Gessel–Lin–Zeng Conjecture*. Preprint, v1.0.0. [DOI 10.5281/zenodo.24627463](https://doi.org/10.5281/zenodo.24627463) · [Citation metadata for both authors](CITATION.cff)
+
+The [v1.0.0 release](https://github.com/Tang1206cc/glz-conjecture-proof/releases/tag/v1.0.0) includes the frozen ZIP, its SHA-256 manifest and its OpenTimestamps receipt. The ZIP predates the authorship correction. To check the download, place the ZIP and `SHA256SUMS.txt` in the same directory and run `shasum -a 256 -c SHA256SUMS.txt`.
+
+The authors license the manuscript, verification scripts and certificates in this repository under the [MIT License](LICENSE).

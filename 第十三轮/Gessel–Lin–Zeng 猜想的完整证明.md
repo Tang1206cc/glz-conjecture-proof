@@ -1,5 +1,7 @@
 # Gessel–Lin–Zeng 猜想的完整证明
 
+唐梓耀（Ziyao Tang）、丁铭（Ming Ding）
+
 **定理。** 对每个整数 \(k\ge1\) 和 \(0\le i\le k\)，Gessel、Lin、Zeng 在《Jacobi–Stirling polynomials and \(P\)-partitions》中定义的降数多项式 \(A^{\mathrm{GLZ}}_{k,i}(x)\) 全部根为实数。零是简单根，其余根严格为负。\(k=0\) 的生成函数分子为常数 1。
 
 证明使用一个关于总步数 \(N=2k-i\) 的实稳定性结论。对 \(N\ge400\)，证明统一覆盖全部实谱参数。剩余阶数用整数算术与严格外包的变号区间逐列证明。下文给出归约、证明各参数范围所用的引理及可重放的有限证书。
