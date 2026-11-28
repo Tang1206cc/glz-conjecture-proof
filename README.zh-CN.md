@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文**
 
-**唐梓耀（Ziyao Tang）、丁铭（Ming Ding）** · 预印本，2026 年 11 月 28 日 · [唐梓耀的 ORCID](https://orcid.org/0009-0001-8184-447X)
+**唐梓耀（Ziyao Tang）、丁铭（Ming Ding）** · 预印本，2026 年 11 月 28 日 · [唐梓耀的 ORCID](https://orcid.org/0009-0001-8184-447X) · [丁铭的 ORCID](https://orcid.org/0009-0000-0977-0720)
 
 Gessel、Lin 和 Zeng 在原论文的猜想 15 中问，固定删除数后，Jacobi–Stirling 排列的降数多项式是否仍然只有实根。本预印本给出一份计算机辅助证明。对任意 $k\ge 1$ 和 $0\le i\le k$，按原文定义得到的多项式在原点有一个单根，其余根均严格为负。英文论文和中文技术证明尚待外部同行评审。[原论文第 5 节](https://arxiv.org/abs/1201.0622)
 

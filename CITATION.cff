@@ -10,6 +10,7 @@ authors:
   - family-names: Ding
     given-names: Ming
     alias: 丁铭
+    orcid: "https://orcid.org/0009-0000-0977-0720"
 repository-code: "https://github.com/Tang1206cc/glz-conjecture-proof"
 license: MIT
 keywords:
@@ -29,6 +30,7 @@ preferred-citation:
     - family-names: Ding
       given-names: Ming
       alias: 丁铭
+      orcid: "https://orcid.org/0009-0000-0977-0720"
   year: 2026
   month: 11
   notes: "English preprint revised 28 November 2026."

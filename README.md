@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-**Ziyao Tang (唐梓耀) and Ming Ding (丁铭)** · Preprint, 28 November 2026 · [Ziyao Tang’s ORCID](https://orcid.org/0009-0001-8184-447X)
+**Ziyao Tang (唐梓耀) and Ming Ding (丁铭)** · Preprint, 28 November 2026 · [Ziyao Tang’s ORCID](https://orcid.org/0009-0001-8184-447X) · [Ming Ding’s ORCID](https://orcid.org/0009-0000-0977-0720)
 
 Gessel, Lin, and Zeng asked whether the descent polynomial for Jacobi–Stirling permutations with a fixed number of deletions has only real zeros. This preprint presents a computer-assisted proof of their Conjecture 15. For every $k\ge 1$ and $0\le i\le k$, the polynomial in the original normalization has a simple zero at the origin and all its other zeros are strictly negative. The English preprint and its Chinese technical supplements await external peer review. [Original paper, §5](https://arxiv.org/abs/1201.0622)
 
