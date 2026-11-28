@@ -1,0 +1,830 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{}
+\IfFontExistsTF{Songti SC}{\newfontfamily\namefont{Songti SC}}{\newfontfamily\namefont{Noto Serif CJK SC}}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{29233F}
+\definecolor{accent}{HTML}{655192}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdftitle={A computer-assisted proof of the Gessel-Lin-Zeng conjecture},
+ pdfauthor={Ziyao Tang and Ming Ding},unicode=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily Jacobi--Stirling descent polynomials}
+\fancyhead[R]{\small\sffamily Tang and Ding}\fancyfoot[C]{\small\thepage}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\suppref}[1]{\hyperref[pr:#1]{\textsf{#1}}}
+\title{\color{ink}\bfseries A computer-assisted proof of the\\ Gessel--Lin--Zeng conjecture}
+\author{Ziyao Tang {\namefont (唐梓耀)} \and Ming Ding {\namefont (丁铭)}}
+\date{Preprint, revised 28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Gessel, Lin and Zeng conjectured that the descent polynomial obtained by
+summing over all deletions of a given cardinality in Jacobi--Stirling
+permutations is real-rooted. We organize these polynomials by the integer
+\(N=2k-i\), where \(k\) is the order and \(i\) the number of deletions.
+One bivariate polynomial on each diagonal encodes all of its members.
+We prove real-rootedness of its restrictions to a pencil of lines and
+recover the individual members by hyperbolicity and coefficient extraction.
+For positive pencil parameter and \(N\ge400\), the restriction has
+\(N-1\) distinct negative zeros and \(\lfloor N/2\rfloor\) distinct
+positive zeros. A Barnes connection separates the two contributions on
+the last negative-axis interval. The finite remainder consists of 40,199
+polynomials on the diagonals \(1\le N<400\). We certify their roots by
+exact subdivision and interval sign tests. In the
+original normalization, zero is simple and every other zero is negative.
+\end{abstract}
+\noindent\textbf{Keywords.} Jacobi--Stirling numbers, descent polynomials,
+real-rootedness, hyperbolic polynomials, interval arithmetic.
+
+\section{The polynomials and the result}
+For \(m,k\ge0\), write \(h_k(y_1,\ldots,y_m)\) for the complete homogeneous
+symmetric polynomial, with \(h_0=1\). Define
+\[
+ p_{k,i}(m)=[z^i]h_k(1(1+z),2(2+z),\ldots,m(m+z)).
+\]
+For \(k\ge1,\ 0\le i\le k\), use the numerator convention
+\begin{equation}\label{def}
+ \sum_{m\ge0}p_{k,i}(m)x^m
+ =\frac{x B_{k,i}(x)}{(1-x)^{3k-i+1}},\qquad
+ A^{\rm GLZ}_{k,i}(x)=xB_{k,i}(x).
+\end{equation}
+To recover the combinatorial definition, order the letters by
+\(\bar1<1<\bar2<2<\cdots<\bar k<k\). Take two copies of each ordinary
+letter and one copy of each barred letter. For a set \(S\) of barred
+letters, delete its members and let \(\mathcal J_{k,S}\) consist of the
+words on the remaining multiset in which all letters between the two
+copies of any ordinary letter are larger than that letter. Count a descent
+at position \(j\) when \(w_j>w_{j+1}\), for \(1\le j<|w|\). Theorems 1
+and 2 of Gessel, Lin and Zeng \cite{glz} give
+\[
+ B_{k,i}(x)=\sum_{|S|=i}\ \sum_{w\in\mathcal J_{k,S}}x^{\mathrm{des}(w)}.
+\]
+For example, the two words at \((k,i)=(1,0)\) are \(\bar1\,11\) and
+\(11\,\bar1\). Thus \(B_{1,0}=1+x\), whereas \(B_{1,1}=1\).
+
+\begin{theorem}\label{main}
+For every integer \(k\ge1\) and \(0\le i\le k\), the polynomial
+\(A^{\rm GLZ}_{k,i}\) has a simple zero at the origin. All its remaining
+zeros are real and strictly negative.
+\end{theorem}
+
+\newpage
+For a fixed deleted \emph{set}, real-rootedness is already discussed in
+\cite[after Conjecture 15]{glz}. The conjecture concerns the \emph{sum}
+over sets of size \(i\). At \(i=0\) and \(i=k\) there is only one such
+set. Huan, Liu and Yan \cite{hly} study multivariate stability for
+Jacobi--Stirling permutations. Ma~and~Wang~\cite[Theorem 2]{mw} prove five
+infinite families, indexed by \(1,2,3,k-2,k-1\) when admissible. Our
+argument deals with a different family of auxiliary polynomials, indexed by
+the number of steps \(N\), and uses the same extraction for every \(i\).
+The analytic estimates with long contour and interval calculations are
+cited individually in Appendix~\ref{app:sources}. They form part of the
+proof. Sections~\ref{sec:negative} and \ref{sec:positive} identify the
+normalization, parameter ranges and conclusion used from each estimate.
+For \(N\ge400\) the proof needs every real pencil parameter. The differential
+recurrence covers \(c\le0\), and the two sign counts exhaust the degree for
+\(c>0\). For \(N<400\) we certify each original column directly.
+Simplicity of the nonzero roots of every original column is established
+by the finite certificates through \(k=416\). The all-orders assertion of
+Theorem~\ref{main} concerns the location of those roots.
+
+\section{A pencil on each diagonal}\label{sec:pencil}
+Set \(h=k-i,\ N=2k-i=k+h,\ d=\lfloor N/2\rfloor\), and put
+\begin{equation}\label{Q}
+ Q_N(x,z)=\sum_{h=0}^d B_{N-h,N-2h}(x)z^h,\qquad
+ P_{N,c}(x)=Q_N(x,c(1-x)).
+\end{equation}
+Every coefficient polynomial in this sum has degree \(N-1\), positive
+leading coefficient and nonnegative coefficients \cite[Theorem 1]{glz}.
+In fact \(B_{k,i}(0)=\binom{k}{i}\), by taking the coefficient of \(x\)
+in \eqref{def}. In particular \(P_{N,c}(1)=B_{N,N}(1)>0\).
+For \(c\ne0\), the term \(h=d\) alone contributes to degree \(D=N-1+d\),
+so \(\deg P_{N,c}=D\).
+
+\begin{lemma}\label{rec}
+Let \(D_x=x\partial_x\), \(f_{-1}=0\), \(f_0=(1-x)^{-1}\). For \(N\ge1\),
+\begin{equation}\label{eq:rec}
+ f_N=\sum_{m\ge0}x^m[u^N]\prod_{j=1}^m(1-ju-cj^2u^2)^{-1}
+ =\frac{xP_{N,c}(x)}{(1-x)^{2N+1}},\quad
+ (1-x)f_N=D_x f_{N-1}+cD_x^2 f_{N-2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In \(\prod_{j=1}^m(1-tj(j+z))^{-1}\), substitute \(t=cu^2\)
+and \(z=1/(cu)\). Each monomial \(t^kz^i\) becomes \(c^hu^N\).
+Since \(3k-i=2N-h\), bringing \eqref{def} to a common denominator
+produces precisely the factor \((1-x)^h\) in \eqref{Q}. This is a
+coefficientwise polynomial identity in \(c\), so it includes \(c=0\).
+Multiplying the product for \(m\) by its last denominator and subtracting
+the product for \(m-1\) gives the recursion after summing over \(m\).
+\end{proof}
+
+\begin{proposition}\label{nonpos}
+For every \(N\ge1\) and \(c\le0\), \(P_{N,c}\) has only real zeros.
+\end{proposition}
+\begin{proof}
+Put \(s=(1-x)^{-1}\), \(V=s(s-1)\), so \(D_x=V\partial_s\).
+If \(c=-b<0\), set \(g_n=f_n-bD_xf_{n-1}\). Equation~\eqref{eq:rec} gives
+\[
+ f_0=g_0=s,\qquad f_n=sVg_{n-1}',\qquad
+ g_n=V(sg_{n-1}'-bf_{n-1}').
+\]
+We induct on \(n\). The two polynomials have the same degree and positive
+leading coefficient, all their zeros are nonnegative, and, after
+cancellation, \(f_n/g_n=1+\sum_\lambda b_\lambda/(s-\lambda)\)
+with \(b_\lambda>0\). The empty sum gives the initial pair. For a pair
+\(f,g\) satisfying the assertion, \(f-ug\) has no zero in the upper
+half-plane for any \(u\) in that half-plane. Its leading coefficient is
+nonzero because the leading coefficients of \(f\) and \(g\) are equal.
+Any common zero of \(f\) and \(g\) is real by the induction hypothesis. Gauss--Lucas
+applied to \(f-ug\) gives the same half-plane exclusion for
+\(f'-ug'\). Thus \(f'/g'\) maps the upper half-plane to the closed lower
+half-plane. Its poles are nonnegative by Rolle's theorem. A real pole
+of such a function is simple with positive residue: approach it along
+all rays in the upper half-plane and inspect its leading Laurent term.
+The value at infinity is one.
+
+Now \(L=s-bf'/g'\) has positive imaginary part in the upper half-plane,
+\(L'\ge1\) away from the real poles, and \(L(s)<0\) for \(s<0\),
+since \(f',g'\) have the same sign there. Write \(f'=JA,\ g'=JB\)
+in lowest terms after removing \(J\). At a zero of \(B\) the polynomial
+\(sB-bA\) is nonzero. Its other possible zeros are the nonnegative,
+simple zeros of \(L\). This proves the asserted root locations at the
+next step, including the factors \(V,J,B\) where they occur.
+The new quotient is \(s/L\). A zero of \(L\) at zero would be
+simple and the numerator cancels it. The remaining poles are positive with
+residues \(\lambda/L'(\lambda)>0\). It tends to one at infinity.
+For \(c=0\) one simply iterates \(f_n=sVf_{n-1}'\).
+Finally a nonreal \(x\) would give a nonreal \(s\) and hence could not
+annihilate \eqref{eq:rec}.
+\end{proof}
+
+\begin{proposition}\label{extract}
+If \(P_{N,c}\) is real-rooted for every real \(c\) at a given \(N\),
+every coefficient polynomial \([z^h]Q_N\) is real-rooted.
+\end{proposition}
+\begin{proof}
+Homogenize to degree \(D=N-1+d\):
+\(F(X,Y,Z)=Y^D Q_N(X/Y,Z/Y)\). For \(e=(1,1,0)\) we have
+\(F(e)=B_{N,N}(1)>0\). On a line parallel to \(e\), let
+\(\delta=Y-X\). For \(\delta\ne0\) the restriction is
+\[
+ (Y+t)^D P_{N,Z/\delta}\bigl(1-\delta/(Y+t)\bigr).
+\]
+After factoring \(P\), each root \(\lambda\) gives a real linear
+factor \((1-\lambda)(Y+t)-\delta\); any spare degree gives zeros at
+\(t=-Y\). Since \(P(1)>0\), the restriction always has degree \(D\).
+Limits at \(\delta=0\) preserve real-rootedness. Hence \(F\) is hyperbolic
+in direction \(e\). Its nonnegative coefficients make the segment from
+\(e\) to any strictly positive vector lie in \(F>0\). By Gårding's
+cone theorem \cite{garding}, such a vector is also a hyperbolicity
+direction. If \(F(u+iv)=0\) with \(v>0\) coordinatewise, then \(i\)
+would be a nonreal root of \(t\mapsto F(u+tv)\). Thus \(F\) is real
+stable. Specialize \(Y=1\), differentiate \(h\) times in \(Z\), and
+specialize \(Z=0\). Differentiation and real specialization preserve
+stability up to the zero polynomial \cite{bb}; the result
+\(h!B_{N-h,N-2h}\) is nonzero. A real stable univariate polynomial is
+real-rooted by conjugation.
+\end{proof}
+
+\section{Counting the negative spectral zeros}\label{sec:negative}
+Assume \(c>0\). There is a unique \(a>1\) with \(c=a/(a-1)^2\). Write
+\(B=1+a,\ M=N+\tfrac12,\ K=e^2(a/B)^B\), and define
+\begin{equation}\label{clock}
+ h(r)=\log(Kr)+\int_0^r
+ \frac{2a\,dt}{B(1+\sqrt{1+4at/B^2})},\qquad
+ \Phi(r)=M\arg(-h(r)+i\pi),\quad r>0.
+\end{equation}
+The integral is between \(0\) and \(r\). The function \(h\) increases from
+\(-\infty\) to \(+\infty\), so \(\Phi\) increases from \(0\) to \(M\pi\).
+Integer phases therefore specify actual ordered radii.
+
+\begin{lemma}\label{minus}
+For \(N\ge400\), \(P_{N,c}\) has at least \(N-1\) distinct negative roots.
+\end{lemma}
+\begin{proof}
+Put \(L=\lfloor\sqrt N/2\rfloor\). Use \(r_\ell=K^{-1}e^{-N/\ell}\)
+for \(1\le\ell\le L\), followed by \(r_j^*\) with \(\Phi(r_j^*)=j\pi\)
+for \(L+1\le j\le N\). We verify the interface explicitly.
+Since \(K\ge1\), \(r_L<1\). For \(N\ge400\),
+\[
+ \frac NL-\frac{M}{L+1}=\frac{N-L/2}{L(L+1)}>1,\quad
+ -h(r_L)\ge N/L-r_L>\frac M{L+1}
+ \ge\pi\cot\bigl((L+1)\pi/M\bigr)=-h(r_{L+1}^*).
+\]
+Thus the first phase point lies outside the last small circle.
+Note also \(N/L\le(9/4)\sqrt N\): for \(\sqrt N\ge20\) use
+\(L>\sqrt N/2-1\).
+The near-origin estimate proved in Appendix~\ref{app:details} (see also \suppref{N1}) gives
+\(\sgn P_{N,c}(-r_\ell)=(-1)^{\ell+1}\). For the remaining radii,
+use the following estimates, each in the normalization \eqref{Q}.
+Here \(H_0=-\log(Kr)\). Boundaries can belong to both adjacent rows.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Region at an integer phase & Estimate & Sign of \(P_{N,c}(-r_j^*)\)\\ \midrule
+\(H_0\ge\log(16N)\) & \suppref{N2}, odd Fourier modes & \((-1)^{j+1}\)\\
+\(-\log(16N)\le h\le0\) & \suppref{N3}, common beta density & \((-1)^{j+1}\)\\
+\(0\le h\le1\) & \suppref{N4}, rotated beta density & \((-1)^{j+1}\)\\
+\(h\ge1,\ r\ge a/2\) & \suppref{N5}, reflected gamma integrals & \((-1)^{j+1}\)\\
+\(h\ge1,\ r\le a/2\) & \suppref{N6}, Barnes separation & \((-1)^{j+1}\)\\
+\bottomrule\end{tabular}
+\end{center}
+For the first row, \(r>r_L\) gives \(H_0<N/L\). If it does not apply,
+then \(h\ge-H_0>-\log(16N)\); the last four rows exhaust that range.
+The \(N\) points thus give \(N-1\) disjoint open sign-change intervals.
+\end{proof}
+
+We give the mechanisms of the estimates, in particular how a sign is
+retained as two terms nearly cancel. Let \(v=\sqrt a\). For small
+positive \(r\) the quadratic node factors in \eqref{eq:rec} split into
+two sets of simple poles with scaled velocities \(v,-v^{-1}\).
+Summing their residues gives
+\begin{equation}\label{twowaves}
+ C_N=\sum_{(b,\lambda)}\sum_{j\ge1}(-1)^j(\lambda j)^N B_b(j),
+ \qquad P_{N,c}(-r)=-\frac{c^{N/2}(1+r)^{2N+1}}{r}C_N .
+\end{equation}
+Here the two pairs are \((a,v)\) and \((a^{-1},-v^{-1})\), and
+\[
+ B_b(s)=(br)^s s^{2s}\frac{\Gamma(1+bs)}
+ {\Gamma(1+s)\Gamma(1+(1+b)s)}\,{}_0F_1(1+(1+b)s;brs^2).
+\]
+The residue expansion and its domain of initial convergence are derived
+in \suppref{G}. At \(r_\ell\) the term of index \(\ell\) and lowest
+power of \(r\) dominates. Retaining the two signs together yields a
+relative error below one even as \(a\downarrow1\) at odd \(N\)
+(\suppref{N1}). Up to \(H_0=(9/4)\sqrt N\), Poisson summation of
+the same interpolation at odd frequencies gives a first term proportional
+to \((H_0+i\pi)^{-M}\). In the first row of the table the sum of the
+higher-frequency \emph{power weights} is less than \(0.00075\);
+the phase change from \(H_0\) to \(-h\) is below \(0.004\).
+At odd \(N\) both the main term and the error carry the factor
+\(1-a^{-M}\) for \(1<a\le2\). The amplitude estimates giving the
+strict sign are in \suppref{N2}.
+
+For the two middle rows set \(g=2\sqrt{ar}/B\),
+\(z_0=g/(1+\sqrt{1+g^2})\), and
+\[
+ T_g(u)=g(z_0-u)+\log\frac{1-z_0^2}{1-u^2},\qquad
+ {\cal M}_g(z)=\int_{-1}^{1}\frac{e^{-zT_g(u)}}{\sqrt{1-u^2}}\,du .
+\]
+The two velocities have the same \(g\). Scaling the slow variable by
+\(a\) brings both beta transforms to \({\cal M}_g(Bs)\). The difference of
+times is exactly \(h_a-a h_{1/a}=B\log a-(a-1)(\log r+2)\), where
+\(h_b\) denotes \eqref{clock} with parameter \(b\). With
+\(R(s)=\Gamma(1+s)/(\sqrt{2\pi s}(s/e)^s)\), the two gamma quotients
+are reciprocals \(e^{\pm\ell}\), \(\ell=\log R(as)-\log R(s)\).
+When both terms use the same ray, the first-frequency bracket has the form
+\(e^\ell[1+(-1)^N e^{-Z-2\ell}]\), with
+\(Z=(h_a-a h_{1/a}-i\pi(a-1))s\).
+Keeping this bracket intact gives a positive projection, with the
+odd-order small factor retained. In the right-hand window with \(a>2\)
+the slow integral stays on the imaginary axis and is bounded separately.
+For \(h\le0\), the density of \(T_g\)
+has a leading \(A_g t^{-1/2}\) term; its derivative remainder has
+integral of absolute value less than \(4A_g\). For \(0\le h\le1\) the
+density is continued onto \(\arg t=-\pi/4\). The associated normalized
+transform differs from one by less than \(0.31\) at \(|Bs|\ge120\)
+on the required rays. The density bounds, the gamma tail and the
+odd-order projection inequalities are given in \suppref{N3}--\suppref{N4}.
+
+For \(r\ge a/2,\ h\ge1\), set \(\eta=1/a,\ \kappa=\sqrt{a/r}\).
+The two reflected gamma integrals can be placed on a common saddle
+ray; their joint amplitude retains their parity-dependent difference.
+Writing \(n=N+1\), the normalized local Jacobian is
+\(1+O(|\xi|^2)+O(|\xi|^4)\), where \(\xi\) is the square-root
+coordinate at the saddle. On \(1\le\kappa\le\sqrt2\) the explicit
+bounds are \(0.125|\xi|^2+9|\xi|^4\) for \(|\xi|\le1/2\).
+Interval evaluation over \(200\times200\) closed cells controls the
+argument uniformly in \(0\le\eta\le1\). After gamma averaging the
+main projection exceeds \(0.038\), the Jacobian error is below
+\(0.003\), and the tail below \(10^{-5}\). The companion proof gives
+separate bounds for \(\kappa\le1\), where \(\eta\downarrow0\) and odd
+parity must still be allowed (\suppref{N5}).
+
+\subsection{The Barnes separation at the last interface}
+We give more detail for the last row, which extends to unbounded \(a\).
+Put \(A=\sqrt{B^2+4ar}\), \(\rho=\sqrt{h^2+\pi^2}\),
+\(\alpha=\arctan(\pi/h)\), and use the principal branches on the upper
+right quadrant. Set
+\[
+ \Xi(w)=\frac{1-e^{2\pi iBw}}{1-e^{2\pi iaw}},\quad
+ J(w)=\int_{\R}e^{-w[A(\cosh u-1)+B(\sinh u-u)]}\,du,\quad
+ L_b(s)=\frac{\pi B_b(s)}{\sin\pi s}.
+\]
+The Mellin contour for \eqref{twowaves} is first closed where the
+residue series converges, then continued to \(r>0\). On the upper
+imaginary axis the fast and slow terms enter as
+\(L_a(-w)+aL_{1/a}(aw)\). Add and subtract \(ae^{2\pi iw}L_{1/a}(aw)\).
+In the first sum the two modified Bessel functions have orders \(-Bw\)
+and \(Bw\). Using
+\(I_{-\nu}-I_\nu=2\sin(\pi\nu)K_\nu/\pi\) and the gamma reflection
+formula \cite{dlmf} gives the identity
+\[
+ L_a(-w)+ae^{2\pi iw}L_{1/a}(aw)
+ =-\sqrt a\,e^{-(h-i\pi)w}\,\Xi(w)\frac{R(w)}{R(aw)}J(w).
+\]
+The real integral for \(K_{Bw}\) shifted to its stationary point gives
+the displayed \(J\). Rotate only this term to \(\arg w=\alpha\).
+For fixed \(a,r\), the action has second derivative at least \(2\sqrt{ar}\);
+hence \(|J(w)|\le\sqrt{\pi/(\sqrt{ar}\Re w)}\). On the closing arc,
+\(h\cos\phi+\pi\sin\phi\ge\pi\) for \(\alpha\le\phi\le\pi/2\).
+The square-root singularity in the angular bound is integrable.
+Write \(I_{\mathrm f}\) for the integral of
+\(w^N e^{-(h-i\pi)w}\Xi(w)R(w)J(w)/R(aw)\) along this ray. The slow
+integral stays on the imaginary axis. With both contours oriented
+outward, the coefficient identity in \suppref{N6} is
+\begin{equation}\label{barnes-split}
+ \frac{\pi C_N}{(-1)^N v^N}
+  =\Im\!\left(\sqrt a\, I_{\mathrm f}
+      +a\int_0^{i\infty}w^N(e^{2\pi iw}-1)L_{1/a}(aw)\,dw\right).
+\end{equation}
+The residual multiplier at \(w=it\) is the real number \(e^{-2\pi t}-1\).
+This fixes its sign and scale before the absolute-value bound.
+
+Normalize by the positive scale
+\(\sqrt{2\pi a/A}\,\Gamma(M)\rho^{-M}\).
+The rotated integral then has phase \(e^{iM\alpha}\) times
+\[
+ \E\!\left[\Xi(w)\frac{R(w)}{R(aw)}
+              \sqrt{\frac{Aw}{2\pi}}J(w)\right],
+ \qquad w=(M/\rho)U e^{i\alpha},\qquad U\sim{\rm Gamma}(M,M)
+\]
+(shape and rate). In the present region, \(a>3/2,\ \rho/a<2.33\),
+\(\rho<2.01M\) at the probes, and \(\cos\alpha>0.30\).
+Write \(D_J=\sqrt{Aw/(2\pi)}J(w)\).
+Pairing \(u\) and \(-u\) cancels the cubic perturbation to first
+order. For \(U\ge3/4\) the normalized Gaussian integral then gives
+\(|D_J-1|<0.31\), while
+\(|\Xi-1|\le 2/(\exp(2\pi a\Im w)-1)<0.09\).
+Binet's formula gives \(|\arg(R(w)/R(aw))|\le\alpha/2\).
+The projection on this event thus exceeds
+\((0.80-0.31-0.09-0.31\cdot0.09)|R(w)/R(aw)|\).
+On \(3/4\le U\le2\) this last quotient has modulus at least
+half its modulus for \(U=1\), which itself exceeds \(0.28\).
+Chebyshev's inequality gives this interval probability greater than
+\(0.96\). The normalized low tail is at most \(10^{-5}\) times the
+modulus at \(U=1\). In particular the real part of the expectation
+exceeds \(0.04\). The slow term on its original contour has relative
+modulus bounded by
+\[
+ 50\left(\frac{\rho}{\pi a}\right)^M
+ \left(1+\frac{(\pi a)^2}{(M-1)(M-2)}\right)<0.001.
+\]
+The scalar bounds on the paired integral, the gamma tails, and this
+last inequality are detailed in \suppref{N6}. At an integer phase,
+\(M(\pi-\alpha)=j\pi\), so \(e^{iM\alpha}=i(-1)^{N-j}\).
+Equation~\eqref{barnes-split} now gives \(\sgn C_N=(-1)^j\).
+The minus sign in \eqref{twowaves} yields \((-1)^{j+1}\).
+
+\section{Counting the positive spectral zeros}\label{sec:positive}
+Write \(N=2d+e\), \(e\in\{0,1\}\), \(m=N+1\). Put
+\[
+ x_*=1+(4c)^{-1},\quad \nu=\sqrt{x_*/x},\quad
+ \sigma=(1+4c)^{-1/2},\quad \beta=\arccos\nu,\qquad x>x_*.
+\]
+Thus \(x\) increases from \(x_*\) to infinity as \(\nu\) decreases from
+one to zero. The auxiliary phase and Airy coordinate are
+\begin{align}
+ W_*&=\int_0^\sigma-\log(1-t^2)\,dt,\quad
+ W=\nu\{W_*+2\sigma\log(1/\nu)\},\quad
+ R_*=2(\sin\beta-\beta\cos\beta),\nonumber\\
+ C_*&=R_*+iW,\quad \Psi=(m-\tfrac12)\arg C_*,\qquad
+ \mu=2(1-\nu)(m/W)^{2/3}.\label{plusphase}
+\end{align}
+We first locate the intervals, since an alternating list of signs
+counts roots only if the tests occur in the required order.
+Let \(T=1-\nu\). Then \(TW_T/W=2\sigma T/W-T/\nu\le1\),
+using \(W\ge2\sigma\nu\log(1/\nu)\ge2\sigma\nu T\).
+Thus \(\mu\) is strictly increasing in \(x\), from zero to infinity.
+The phase \(\Psi\) strictly increases in \(\nu\), from zero to
+\((m-\tfrac12)\pi/2\). Indeed \(R_*'(\nu)=-2\beta\), and
+\[
+ W'R_*-WR_*'=2\sin\beta\,[W_*+
+ 2\sigma(\log\sec\beta-1+\beta\cot\beta)]>0.
+\]
+The expression in parentheses vanishes at zero and its derivative is
+\((\tan\beta-\beta)/\sin^2\beta>0\).
+These monotonicities also prove uniqueness of each test location.
+
+\begin{lemma}\label{plus}
+For \(N\ge364\) and \(c>0\), \(P_{N,c}\) has at least \(d\) distinct
+zeros in \((x_*,\infty)\).
+\end{lemma}
+\begin{proof}
+At \(x_*\) we have \(s=(1-x_*)^{-1}=-4c\). We derive the
+positive sign from the path expansion of \suppref{P0}. Set \(z=-s>0\),
+introduce an independent \(u\), and put \(u=1+z\) after differentiating.
+For \(-f_N(-z)\), the initial polynomial is \(z\) and the single and double
+steps in \eqref{eq:rec} act by \(zL\) and \(-czL^2\), where
+\(L=zu(\partial_z+\partial_u)\). In a product of single steps mark the
+outer factor \(z\) created by each step. A double step ending at \(j\)
+replaces the mark at \(j-1\) by the constant \(-c\). Disjoint double
+steps correspond to matchings of the path on the \(N\) step indices.
+
+Expand the single steps by the product rule, recording the factor hit by
+each derivative. In one such history \(H\) the monomial \(M_H(z,1+z)\)
+is positive. Replacing a mark hit by a later derivative kills this term.
+Each surviving replacement multiplies it by \(-c/z\). Keep an edge
+\((j-1,j)\) exactly when its mark survives, giving a subgraph with
+adjacency matrix \(J_H\) and edge weight \(\sqrt c\). The sum over its
+matchings is \(\det(I-J_H/\sqrt z)\), by expansion in disjoint edge
+transpositions. The full path has spectral radius
+\(2\sqrt c\cos(\pi/(N+1))<2\sqrt c\), as follows from its sine
+eigenvectors. Entrywise domination bounds the spectral radius of every
+\(J_H\) by the same number. At \(z=4c\) each determinant is therefore
+positive. Summing the histories gives \(-f_N(-4c)>0\). Since
+\(x_*>1\) and \((1-x_*)^{2N+1}<0\), \eqref{eq:rec} gives
+\(P_{N,c}(x_*)>0\).
+At positive infinity the sign of \(P_{N,c}\) is \((-1)^d\) by
+the leading term in \eqref{Q}.
+
+Let \(a'_j\) be the negative zeros of \(\Ai'\) in order of increasing
+modulus. For \(j=1,2,3,4\), take the point \(\mu=-a'_{j+1}\).
+The turning-point estimates in \suppref{P1} give sign \((-1)^j\).
+The bounds below use the shape parameter \(m\ge365\); decimal endpoints
+are rounded outwards. The error includes the Bessel-to-Airy remainder,
+gamma averaging and the reflected integral.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+\(j\)&Main magnitude \(>\)&Total error \(<\)&
+\((m-\tfrac12)\pi/2-\Psi\) lies in\\ \midrule
+1&0.404&0.032&\((3.878,3.927)\)\\
+2&0.367&0.078&\((6.991,7.122)\)\\
+3&0.345&0.147&\((10.083,10.329)\)\\
+4&0.330&0.238&\((13.158,13.549)\)\\
+\bottomrule\end{tabular}
+\end{center}
+Then take \(\Psi=\pi(j+e/2)\), in the order \(j=d-5,d-6,\ldots,1\)
+as \(x\) increases. The sign at these points is \((-1)^{d+j}\)
+by \suppref{P2}. At the first such point the phase distance from the
+turn is \(5.25\pi>13.549\); hence it follows the fourth Airy point and
+has negative sign. The endpoint signs and both lists yield, in order,
+\(4+1+(d-6)+1=d\) sign changes. The outermost open interval has its
+second sign at sufficiently large finite \(x\), by the leading term.
+\end{proof}
+
+For clarity we describe the analytic input to the two lists. For
+\(b=\sqrt{c/x}\), the reflected node product for \(p_N(-j-1)\) is obtained
+by replacing the reciprocal product in \eqref{eq:rec} by
+\(\prod_{\ell=1}^j(1+\ell u-c\ell^2u^2)\). This follows by running the
+polynomial difference equation in \(j\) backwards. Reversing that finite
+product and applying the gamma moment integral gives \suppref{I}.
+After reflection of one gamma factor and parity projection, the sign
+of \(P_{N,c}\) is the sign of
+\begin{equation}\label{hankel}
+ \int_0^\infty t^{m-1}e^{-dWt}w(t)
+ \left[J_{2d\nu t}(2dt)-
+ \Re\{e^{id\Delta t}H_{2d\nu t}^{(1)}(2dt)\}\right]dt ,
+\end{equation}
+where \(\Delta=2\pi\nu(1+\sigma)\) and
+\(w(t)=R(d\nu(1+\sigma)t)/R(d\nu(1-\sigma)t)>0\).
+The sign is sensitive to the odd projection. With the reflected
+complex integral denoted by \(I\), this projection is
+\(\Re(i^e I)\); on rotating the radial variable the factor is
+\(i^{-m}\pi i\). Their product contains the factor
+\(i^{e-m}\pi i=(-1)^d\pi\), which cancels the reversal sign.
+The deformations and absolute integral bounds for \eqref{hankel}
+are in \suppref{I} and \suppref{P1}.
+
+Under \(t=(m/(dW))U,\ U\sim{\rm Gamma}(m,m)\), the Airy argument of the
+direct term is \(-\mu U^{2/3}\). The linear Taylor term vanishes exactly
+at each chosen derivative zero. The remainder is bounded using
+\(u''(s)=-su(s)\) for \(u(s)=\Ai(-s)\), gamma moments, and the
+quintic remainder in the expansion of \(2(\sinh z-\nu z)\).
+The contour estimates and moment bounds in \suppref{P1}, including
+the strict comparison against the reflected term, give the table above.
+
+At the integer phases \suppref{P2} lifts the ray \(C=C_*(1+t)\)
+through the two inverse branches of \(C=i(W+2\nu z-2\sinh z)\).
+The Jacobian has leading term
+\(\sqrt{C_*/\sin\beta}\,t^{-1/2}\); after integration this gives
+phase \(C_*^{-m+1/2}\). Write \(\Lambda=m\beta^2\sin\beta/|C_*|\).
+For \(\beta\le1/2\), all the required probes satisfy \(\Lambda>23\);
+the normalized real main term exceeds \(0.78\), with errors totaling
+less than \(0.36\). For \(\beta\ge1/2\), \(\Lambda>40\).
+When \(\arg C_*\le\pi/4\), combining the main and reflected
+terms on one ray supplies the
+factor \(1-e^{-d\Delta q e^{-i\arg C_*}}\). This retains its own scale
+as \(\nu\downarrow0\). The remaining estimates give a normalized main
+projection above \(0.37\), Jacobian error below \(0.035\), and tail and
+separate reflection (when used) each below \(0.001\).
+This explains why the threshold is uniform in \(c\).
+
+\begin{corollary}\label{line}
+For \(c>0\) and \(N\ge400\), \(P_{N,c}\) has exactly \(N-1\) distinct
+negative zeros and exactly \(d\) distinct zeros in \((1+1/(4c),\infty)\).
+All these zeros are simple.
+\end{corollary}
+\begin{proof}
+Lemmas~\ref{minus} and \ref{plus} supply disjoint intervals for
+\(N-1+d=\deg P_{N,c}\) roots.
+\end{proof}
+
+\section{Finite orders and completion of the proof}\label{sec:finite}
+Put \(E_\ell B=(1+\ell x)B+x(1-x)B'\). The recurrence in the order
+\(k\), in contrast to the diagonal recurrence \eqref{eq:rec}, is
+\begin{equation}\label{insert}
+ B_{k,i}=E_{3k-i-2}\bigl(E_{3k-i-3}B_{k-1,i}+B_{k-1,i-1}\bigr).
+\end{equation}
+For \(k=1\) use the two polynomials following \eqref{def}; out-of-range
+subscripts represent zero. To derive \eqref{insert}, take the difference
+of the products defining \(p_{k,i}(m)\) at \(m\) and \(m-1\).
+For the series \(F_{k,i}\) on the left of \eqref{def} this gives
+\((1-x)F_{k,i}=D_x^2F_{k-1,i}+D_x F_{k-1,i-1}\).
+Differentiating \(xB/(1-x)^{\ell+1}\) by \(D_x\) extracts
+\(xE_\ell B/(1-x)^{\ell+2}\), proving the formula for \(k\ge2\).
+For example it produces \(B_{2,0}=1+14x+21x^2+4x^3\),
+\(B_{2,1}=2+12x+6x^2\), and \(B_{2,2}=1+2x\).
+These examples keep the factor \(x\) in \eqref{def} visible.
+
+\begin{proposition}\label{finite}
+For \(1\le k\le416,\ 0\le i\le k\), \(B_{k,i}\) has
+\(2k-i-1\) distinct negative zeros.
+\end{proposition}
+\begin{proof}
+The input to each sign test is an integer polynomial constructed by
+\eqref{insert}. In addition to its degree and positive leading coefficient
+the calculation checks
+\[
+ B_{k,i}(0)=\binom ki,\qquad
+ B_{k,i}(1)=\frac{(3k-i)!}{3^{k-i}2^i(k-i)!\,i!}.
+\]
+The second identity follows by evaluating \eqref{insert} at one
+and inducting, with the two initial values given above.
+
+For \(k\le64\), apply Descartes' rule to \(B_{k,i}(-x)\) on the
+positive half-line. A node with zero or one sign variation has
+exactly that many positive roots, counted with multiplicity.
+For a split at one, after any split-point root has been removed,
+the coefficient reversal in the verifier gives the child polynomials
+\((u+2)^q G(u/(u+2))\) and \(G(1+2u)\), where \(G\) is the
+current polynomial and \(q=\deg G\). The substitutions are
+\(x=u/(u+2)\) and \(x=1+2u\), \(u>0\).
+The two images are \((0,1)\) and \((1,\infty)\). Positive denominator
+powers leave the count invariant; an exact root at the split point is
+removed and checked for simplicity. The total certified count must equal
+the degree. In particular, each unit-variation interval contains a simple
+root. The integer verifier and its row file are in \suppref{F}.
+
+For \(65\le k\le416\), let \(D_i=2k-i-1\).
+The verifier chooses ordered dyadic points in \((-1,0)\). It evaluates
+\(B(x)\), \(B(-1)\), and \(x^{D_i}B(1/x)\) by interval arithmetic
+with outward rounding. Reversal supplies signs on \((-\infty,-1)\),
+with factor \((-1)^{D_i}\); the signs at zero and at negative infinity
+follow from the extreme coefficients. Samples whose intervals contain
+zero contribute no sign. In the ordered list of definite signs, each
+strict alternation gives a root in a separate open interval. Accepting
+only \(D_i\) alternations accounts for every root, with multiplicity one.
+The trigonometric prescription for the grid affects speed only: strict
+ordering and definite signs on the actual dyadic points are verified.
+Appendix~\ref{app:replay} specifies the two replay programs.
+\end{proof}
+
+\begin{center}\small
+\begin{tabular}{@{}rrr@{\qquad}rrr@{}}\toprule
+\(k\)&Columns&Negative zeros&\(k\)&Columns&Negative zeros\\\midrule
+1--64 &2,144&135,136&289--320&9,776&4,459,504\\
+65--128 &6,240&929,760&321--352&10,800&5,444,592\\
+129--192 &10,336&2,510,816&353--360&2,860&1,526,588\\
+193--256 &14,432&4,878,304&361--384&8,964&5,001,396\\
+257--288 &8,752&3,572,720&385--400&6,296&3,700,984\\
+&&&401--416&6,552&4,008,696\\\bottomrule
+\end{tabular}
+\end{center}
+For the finite part of Theorem~\ref{main}, diagonal \(N\) contains
+\(\lfloor N/2\rfloor+1\) columns of degree \(N-1\). Summing these counts
+and their degree-weighted counterparts over \(1\le N\le399\) gives
+40,199 columns and 10,646,301 roots. In the order recurrence, keeping
+\(\max(0,2k-399)\le i\le k\) suffices: the two predecessors have diagonal
+indices \(N-2\) and \(N-1\). This triangular portion can be replayed
+without computing columns beyond the analytic threshold.
+
+The table counts roots within each column and then sums across columns.
+The checksums in the sign summaries identify the output of a replay.
+They are not used to infer signs. Row \(k\) contributes \(k+1\) columns
+and \((k+1)(3k-2)/2\) negative zeros. The totals are 87,152 and
+36,168,496, respectively.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If \(N=2k-i\ge400\), Proposition~\ref{nonpos} and
+Corollary~\ref{line} give the hypothesis of Proposition~\ref{extract}
+for every real \(c\). Thus \(B_{k,i}\) has only real zeros. Its
+nonnegative coefficients and positive constant term exclude
+\([0,\infty)\). If \(N<400\), then \(k=N-h\le399\) and
+Proposition~\ref{finite} applies. Multiplication by \(x\) restores the
+original normalization and supplies exactly one simple root at zero.
+When \(k=0\) the numerator is the constant one.
+\end{proof}
+
+\bigskip
+\appendix
+
+\section{Two quantitative details of the negative-axis argument}\label{app:details}
+\subsection{Dominance of the first probes}
+For the root count it suffices to know the sign at the small radii.
+Here is a direct proof at the threshold used in this paper. The factorization
+\(1-ju-cj^2u^2=(1-\sqrt c\,vju)(1+\sqrt c\,ju/v)\)
+reduces the finite product in \eqref{eq:rec} to partial fractions. For
+a product over \(m\) nodes the coefficient of the fraction at velocity
+\(\lambda j\), after scaling \(u\) by \(\sqrt c\), is
+\[
+ (-1)^{m-j}\frac{j^{m-1}(bj)^m\Gamma(1+bj)}
+ {(j-1)!(m-j)!\,\Gamma(1+bj+m)},\qquad 1\le j\le m,
+\]
+where \(b=v^2\) or \(v^{-2}\) according to the pole. Multiplying by
+\((-r)^m\) and summing \(m\ge j\) gives \( (-1)^j B_b(j)\) in
+\eqref{twowaves}. For a positive integer \(\ell\) write
+\[
+ B_b(\ell)=\beta_\ell(b)r^\ell\sum_{s\ge0}\gamma_{\ell,s}(b)r^s,
+ \quad \beta_\ell(b)=\frac{b^\ell\ell^{2\ell}}
+ {\ell!\prod_{q=1}^{\ell}(b\ell+q)},\quad
+ \gamma_{\ell,s}(b)=\frac{(b\ell^2)^s}{s!((1+b)\ell+1)_s}.
+\]
+The Pochhammer symbol denotes a rising factorial. All coefficients are
+positive, and \(\gamma_{\ell,s}\le\ell^s/s!\). In the variable
+\(d_0=(\log b)/2\), the logarithmic derivatives of the two factors
+lie respectively in \([0,2\ell]\) and \([0,2s]\), by differentiating
+each linear factor. Take \(X=N\log a>0\). The ratio of the slow to the
+fast unsigned \((\ell,s)\) term, including the velocity powers, is in
+\([e^{-X(1+2(\ell+s)/N)},e^{-X}]\).
+For odd \(N\), the central difference retains at least \(1-e^{-X}\)
+of its fast term, and every difference retains at most
+\((1+2(\ell+s)/N)(1-e^{-X})\), since \(1-e^{-y}\) is concave on
+\([0,\infty)\). For even \(N\), the ratio of the two addition factors
+relative to the central one is at most \(1+2j/N\), by
+\(e^{-X}(1-e^{-2jX/N})\le2j/N\).
+
+Now fix \(1\le j\le\sqrt N/2\) and \(r=K^{-1}e^{-N/j}\).
+The real Stirling remainder gives, for \(b=a\),
+\[
+ \beta_\ell(a)=K^\ell\sqrt{\frac{a}{2\pi(1+a)\ell}}\,e^{\varepsilon_\ell},
+ \qquad -\frac1{8\ell}\le\varepsilon_\ell\le\frac1{12\ell}.
+\]
+This follows by using the positive remainder \(0<\log R(t)<1/(12t)\)
+in the three factorials (\(a\ge1\)). Relative to the \((j,0)\)
+contribution, the entire absolute mass for \(\ell\ne j\) is at most
+\begin{equation}\label{smallprobe}
+ 1.232\sqrt{j/\ell}\ e^{-N\phi(\ell/j)}e^{\ell r}
+ \left(1+\frac{2\max(j,\ell(1+r))}{N}\right),
+ \qquad \phi(u)=u-1-\log u .
+\end{equation}
+Indeed \(e^{5/24}<1.232\), and the sum over \(s\) uses the exponential
+series and its first moment. At \(\ell=j\), the omitted \(s\ge1\)
+terms have total ratio at most
+\((1+2j/N)(e^{jr}-1)+(2jr/N)e^{jr}<0.001\).
+Here \(N\ge400\), \(K\ge1\), and \(2jr\le\sqrt N e^{-2\sqrt N}\).
+
+For \(j/2\le\ell\le2j\) the last two factors of \eqref{smallprobe}
+apart from \(e^{-N\phi}\) are \(e^{\ell r}(1+2\max(j,\ell(1+r))/N)<1.11\).
+For \(1\le u\le2\), \(\phi(u)\ge(u-1)^2/(2u)\); for \(0<u\le1\),
+\(\phi(u)\ge(u-1)^2/2\). Both follow by integrating \(1-1/u\).
+The middle range thus contributes at most
+\[
+ 1.232\cdot1.11
+ \left(\sum_{s\ge1}e^{-s^2}+\sqrt2\sum_{s\ge1}e^{-2s^2}\right)<0.80 .
+\]
+For instance, the two sums are less than \(0.387\) and \(0.136\) by a
+geometric bound after their second terms. The range \(\ell<j/2\)
+contributes at most \(2j^{3/2}e^{-0.19N}<0.001\).
+For \(\ell=2j+k,\ k\ge1\), convexity gives
+\(\phi(\ell/j)>0.3+k/(2j)\); since \(N/(2j)\ge20\), this tail is at
+most \(2e^{-0.3N}\sum_{k\ge1}(2+k)e^{-19k}<0.001\).
+These bounds also justify absolute convergence at the chosen radius.
+The central term therefore determines the sign of \(C_N\), namely
+\((-1)^j\). The minus sign in \eqref{twowaves} gives the first \(L\)
+signs in Lemma~\ref{minus} without locating any complex roots.
+
+\subsection{A bound for the paired Barnes integral}
+With the notation of Section~\ref{sec:negative}, put \(z=Aw\),
+\(\lambda=|z|\), \(c_0=0.30\), and \(b=B/A\in(0,1)\). The normalized
+action is \(F(u)=\cosh u-1+b(\sinh u-u)\).
+It is a convex combination of \(e^u-1-u\) and \(e^{-u}-1+u\). For
+\(|u|\le1/2\) its even remainder after \(u^2/2\) is bounded by
+\(0.048u^4\), its odd part by \(0.19|u|^3\), and
+\(F(\pm u)\ge5u^2/12\).
+Pair \(u,-u\) and expand to first order in the odd part. That order
+cancels; Taylor's formula on the remaining line segments bounds the
+error relative to the integrand \(e^{-zu^2/2}\), in absolute value, by
+\[
+ 0.048\lambda u^4 e^{-c_0\lambda u^2/2}
+ +\tfrac12(0.19)^2\lambda^2u^6e^{-5c_0\lambda u^2/12}.
+\]
+For \(|u|\ge1/2\) the tangent inequalities
+\(F(u)\ge0.1+0.39(|u|-1/2)\) and
+\(u^2\ge1/4+(|u|-1/2)\) give integrable exponential tails.
+Integration of the two Gaussian moments and division by
+\(\sqrt{2\pi/\lambda}\) give
+\[
+ |D_J-1|\le\frac{37.579}{\lambda}
+ +\frac{4e^{-c_0\lambda/8}}{c_0\sqrt{2\pi\lambda}}
+ +\frac{2e^{-0.1c_0\lambda}}{0.39c_0\sqrt{2\pi\lambda}} .
+\]
+For \(U\ge3/4\) use \(\lambda\ge (3/4)M/2.33\); even at \(M=400.5\)
+the bound is below \(0.307784\).
+For \(U<3/4\), the global bounds in \suppref{N6} give an integrable
+majorant \(7U^{-2}\) times the gamma-quotient modulus at \(U=1\).
+Exponential tilting at rate \(M/3\) shows
+\[
+ 7\E[U^{-2};U<3/4]\le
+ 7\,\frac{M^2}{(M-1)(M-2)}e^{M/4}(4/3)^{-M+2}<10^{-5}.
+\]
+The right side decreases for \(M\ge400.5\).
+This controls the exceptional gamma tail \emph{after} accounting for
+the possible growth of the integrand. A bound on the probability of
+the exceptional set alone would not suffice.
+
+\section{Versioned analytic lemmas and certificates}\label{app:sources}
+The links below point to individual derivations and programs at a fixed
+Git revision of the research archive \cite{archive}. The long contour
+arguments are in Chinese. The labels indicate where the detailed
+inequalities used in the main text are proved; the programs evaluate the
+specified bounds or finite root certificates.
+
+{\small\begin{description}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item[\textsf{G}]\phantomsection\label{pr:G} Negative-axis residue expansion. \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E4\%B8\%83\%E8\%BD\%AE/33-\%E5\%86\%85\%E9\%83\%A8\%E5\%AF\%86\%E5\%BA\%A6\%E5\%B0\%8F\%E6\%A8\%A1\%E8\%B4\%9F\%E8\%BD\%B4\%E7\%9A\%84\%E7\%9C\%9F\%E5\%AE\%9E\%E5\%8F\%8C\%E6\%B3\%A2.md}{Two-velocity residue formula, section 1} / \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E5\%85\%AB\%E8\%BD\%AE/08-\%E6\%AD\%A3\%E8\%B0\%B1\%E5\%8F\%82\%E6\%95\%B0\%E5\%9C\%A8\%E8\%B4\%9F\%E8\%BD\%B4\%E4\%B8\%8A\%E7\%9A\%84\%E5\%94\%AF\%E4\%B8\%80\%E4\%B8\%BB\%E6\%B3\%A2.md}{Normalization of the spectral polynomial}.
+\item[\textsf{N1}]\phantomsection\label{pr:N1} First sign probes. \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E5\%8D\%81\%E8\%BD\%AE/\%E5\%85\%A8\%E6\%AD\%A3\%E8\%B0\%B1\%E5\%8F\%82\%E6\%95\%B0\%E7\%9A\%84\%E6\%98\%BE\%E5\%BC\%8F\%E8\%BF\%91\%E9\%9B\%B6\%E6\%A0\%B9\%E7\%BC\%96\%E5\%8F\%B7.md}{Dominant monomial on the small circles}.
+\item[\textsf{N2}]\phantomsection\label{pr:N2} First Fourier mode. \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E5\%8D\%81\%E4\%BA\%8C\%E8\%BD\%AE/\%E5\%85\%A8\%E6\%AD\%A3\%E8\%B0\%B1\%E5\%8F\%82\%E6\%95\%B0\%E7\%9A\%84\%E8\%BF\%91\%E9\%9B\%B6Poisson\%E6\%98\%BE\%E5\%BC\%8F\%E6\%8B\%BC\%E6\%8E\%A5.md}{Interpolation, odd-order cancellation and frequency tail}.
+\item[\textsf{N3}]\phantomsection\label{pr:N3} Left beta window. \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E5\%8D\%81\%E4\%BA\%8C\%E8\%BD\%AE/\%E8\%B4\%9F\%E8\%BD\%B4\%E5\%B7\%A6\%E5\%8D\%8A\%E6\%97\%B6\%E9\%97\%B4\%E7\%AA\%97\%E7\%9A\%84\%E5\%85\%B1\%E7\%94\%A8Beta\%E5\%88\%A4\%E5\%8F\%B7.md}{Common transform and bounded variation} / \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E5\%8D\%81\%E4\%BA\%8C\%E8\%BD\%AE/verify_negative_common_beta.py}{Interval verifier}.
+\item[\textsf{N4}]\phantomsection\label{pr:N4} Right beta window. \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E5\%8D\%81\%E4\%BA\%8C\%E8\%BD\%AE/\%E5\%85\%B1\%E7\%94\%A8Beta\%E5\%AF\%86\%E5\%BA\%A6\%E7\%9A\%84\%E6\%98\%BE\%E5\%BC\%8F\%E5\%A4\%8D\%E6\%89\%87\%E5\%BD\%A2\%E7\%95\%8C.md}{Inverse density on complex rays} / \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E5\%8D\%81\%E4\%BA\%8C\%E8\%BD\%AE/\%E8\%B4\%9F\%E8\%BD\%B4\%E5\%8F\%B3\%E5\%8D\%8A\%E6\%97\%B6\%E9\%97\%B4\%E7\%AA\%97\%E7\%9A\%84\%E5\%8F\%8C\%E6\%B3\%A2\%E6\%8A\%95\%E5\%BD\%B1.md}{Two-wave projection and low tail}.
+\item[\textsf{N5}]\phantomsection\label{pr:N5} Outer negative-axis rays. \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E5\%8D\%81\%E4\%BA\%8C\%E8\%BD\%AE/\%E8\%B4\%9F\%E8\%BD\%B4\%E5\%A4\%A7\%E6\%A8\%A1\%E5\%8C\%BA\%E7\%9A\%84\%E7\%BB\%9F\%E4\%B8\%80Gamma\%E5\%88\%A4\%E5\%8F\%B7.md}{Reflected common action} / \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E5\%8D\%81\%E4\%BA\%8C\%E8\%BD\%AE/\%E8\%B4\%9F\%E8\%BD\%B4\%E5\%A4\%A7\%E6\%A8\%A1\%E5\%8C\%BA\%E7\%9A\%84\%E7\%B2\%BE\%E7\%A1\%AE\%E9\%9E\%8D\%E7\%82\%B9\%E5\%B0\%84\%E7\%BA\%BF.md}{Inverse branches, Jacobian and half-radius extension} / \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E5\%8D\%81\%E4\%BA\%8C\%E8\%BD\%AE/verify_negative_gamma_bounds.py}{Sector-cell verifier}.
+\item[\textsf{N6}]\phantomsection\label{pr:N6} Inner Barnes integral. \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E5\%8D\%81\%E4\%B8\%89\%E8\%BD\%AE/\%E8\%B4\%9F\%E8\%BD\%B4\%E5\%BF\%AB\%E6\%B3\%A2\%E7\%9A\%84Barnes\%E5\%88\%86\%E7\%A6\%BB\%E6\%81\%92\%E7\%AD\%89\%E5\%BC\%8F.md}{Connection, contour rotation and estimates to half-radius} / \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E5\%8D\%81\%E4\%B8\%89\%E8\%BD\%AE/verify_barnes_half_radius.py}{Interval constants}.
+\item[\textsf{I}]\phantomsection\label{pr:I} Positive-axis integral. \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E4\%B9\%9D\%E8\%BD\%AE/\%E8\%B4\%9F\%E8\%BD\%B4\%E5\%A4\%A7\%E6\%A8\%A1\%E9\%95\%BF\%E7\%AB\%AF\%E7\%9A\%84Gamma\%E6\%9E\%81\%E9\%99\%90.md}{Node reversal and double gamma expectation, sections 1 and 5} / \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E4\%B9\%9D\%E8\%BD\%AE/\%E6\%AD\%A3\%E8\%BD\%B4\%E6\%8C\%AF\%E8\%8D\%A1\%E5\%8C\%BA\%E4\%B8\%8E\%E5\%A4\%96\%E7\%AB\%AF\%E8\%BF\%9E\%E6\%8E\%A5.md}{Positive-axis continuation of the reflected integral}.
+\item[\textsf{P0}]\phantomsection\label{pr:P0} Sign at the turning threshold. \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E4\%B8\%83\%E8\%BD\%AE/56-\%E6\%AD\%A3\%E5\%8F\%82\%E6\%95\%B0\%E5\%AF\%B9\%E8\%A7\%92\%E7\%9A\%84\%E8\%B4\%9F\%E6\%A0\%B9\%E6\%94\%AF\%E6\%92\%91.md}{Path expansion and spectral radius}.
+\item[\textsf{P1}]\phantomsection\label{pr:P1} Four turning probes. \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E5\%8D\%81\%E4\%B8\%80\%E8\%BD\%AE/\%E6\%AD\%A3\%E8\%BD\%B4Bessel\%E7\%A7\%AF\%E5\%88\%86\%E4\%B8\%8E\%E6\%9C\%89\%E6\%95\%88Airy\%E5\%88\%A4\%E5\%8F\%B7.md}{Bessel integral and Airy remainder estimates} / \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E5\%8D\%81\%E4\%B8\%80\%E8\%BD\%AE/verify_effective_airy_turn.py}{Airy interval verifier}.
+\item[\textsf{P2}]\phantomsection\label{pr:P2} Integer-phase signs. \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E5\%8D\%81\%E4\%B8\%80\%E8\%BD\%AE/\%E6\%AD\%A3\%E8\%BD\%B4\%E9\%9E\%8D\%E7\%82\%B9\%E7\%B2\%BE\%E7\%A1\%AE\%E5\%8F\%8D\%E6\%BC\%94\%E4\%B8\%8E\%E6\%9C\%89\%E6\%95\%88\%E6\%8B\%BC\%E6\%8E\%A5.md}{Exact saddle inversion and overlap with the Airy probes} / \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E5\%8D\%81\%E4\%B8\%80\%E8\%BD\%AE/verify_effective_positive_saddle.py}{Saddle interval verifier}.
+\item[\textsf{F}]\phantomsection\label{pr:F} Finite calculations. \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E4\%B8\%83\%E8\%BD\%AE/verify_negative_axis.py}{Exact subdivision} / \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E4\%B8\%83\%E8\%BD\%AE/verify_real_root_signs.py}{Sign-variation verifier} / \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E5\%8D\%81\%E4\%B8\%89\%E8\%BD\%AE/\%E5\%8E\%9F\%E5\%BC\%8F\%E5\%BD\%92\%E7\%BA\%A6\%E4\%B8\%8E\%E6\%9C\%89\%E9\%99\%90\%E8\%AF\%81\%E4\%B9\%A6\%E5\%A4\%8D\%E6\%A0\%B8.md}{Index of all eleven row files} / \href{https://github.com/Tang1206cc/glz-conjecture-proof/blob/8980fd3039e63a0c229b94aaf6b74352ee64e7ae/\%E7\%AC\%AC\%E5\%8D\%81\%E4\%B8\%89\%E8\%BD\%AE/\%E5\%A4\%8D\%E6\%A0\%B8\%E8\%AE\%B0\%E5\%BD\%95\%E4\%B8\%8E\%E5\%8E\%9F\%E5\%A7\%8B\%E6\%96\%87\%E7\%8C\%AE.md}{Replay commands}.
+\end{description}}
+
+\section{Reproducing the calculations}\label{app:replay}
+The source package contains the English manuscript, the derivations in
+Appendix~\ref{app:sources}, the eleven finite summaries and the verification
+programs. The records in \cite{archive} identify the earlier deposit.
+Use Python with assertions enabled, \texttt{python-flint} 0.9.0 and
+\texttt{mpmath} 1.3.0. The English reproduction guide in \texttt{paper/}
+gives the shell commands.
+
+\paragraph{Finite certificates.}
+The integer verifier in \suppref{F} covers \(k\le64\).
+The companion program \texttt{replay\_finite\_remainder.py} runs the Arb
+sign tests for the 38,055 other columns with \(N<400\). Together these
+two runs regenerate every finite case needed by Theorem~\ref{main}.
+A separate full replay of the archived extension through order 416 uses
+the sign verifier of \suppref{F} with \texttt{--first 65 --through 416 --adaptive}.
+
+\paragraph{Independent comparisons.}
+The companion program \texttt{check\_manuscript.py} enumerates all 3,651
+admissible words at orders 1 through 3, checks the resulting descent
+histograms against \eqref{def}, and counts the 1,002 negative roots of
+the 90 columns through order 12 by rational Sturm chains. It also compares
+the two sides of \eqref{eq:rec} at 60 pairs \((N,c)\). Direct sign
+evaluations from the spectral recurrence give 5,995 disjoint intervals,
+counted across ten lines at \(N=400,401\) and \(a=65,128,10^3,10^5,10^7\).
+The uniform estimates for continuous \(c>0\) are the analytic arguments
+indexed in Appendix~\ref{app:sources}.
+
+\paragraph{AI assistance.}
+OpenAI Codex assisted with mathematical derivations, drafting, verification
+code, and internal checks. This manuscript is a research preprint and has
+not undergone external peer review.
+
+{\small\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{glz} I.~M. Gessel, Z. Lin and J. Zeng.
+Jacobi--Stirling polynomials and \(P\)-partitions.
+\emph{European Journal of Combinatorics} \textbf{33} (2012), 1987--2000.
+\href{https://doi.org/10.1016/j.ejc.2012.06.008}{doi:10.1016/j.ejc.2012.06.008}.
+\bibitem{hly} Z. Huan, L.~L. Liu and X. Yan.
+A unified approach to multivariate polynomial sequences with real stability.
+\emph{Advances in Applied Mathematics} \textbf{148} (2023), 102534.
+\href{https://doi.org/10.1016/j.aam.2023.102534}{doi:10.1016/j.aam.2023.102534}.
+\bibitem{mw} S.-M. Ma and M.-X. Wang.
+Binomial expansions of Jacobi--Stirling numbers and real-rootedness of
+Jacobi--Stirling descent polynomials. Preprint (2026).
+\href{https://arxiv.org/abs/2610.03111v1}{arXiv:2610.03111v1}.
+\bibitem{garding} L. Gårding.
+An inequality for hyperbolic polynomials.
+\emph{Journal of Mathematics and Mechanics} \textbf{8} (1959), 957--965.
+\href{https://doi.org/10.1512/IUMJ.1959.8.58061}{doi:10.1512/IUMJ.1959.8.58061}.
+\bibitem{bb} J. Borcea and P. Brändén.
+Multivariate Pólya--Schur classification problems in the Weyl algebra.
+\emph{Proceedings of the London Mathematical Society} \textbf{101}
+(2010), 73--104. \href{https://doi.org/10.1112/plms/pdp049}{doi:10.1112/plms/pdp049}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions.
+Chapters 5, 9 and 10: gamma, Airy and Bessel functions.
+\href{https://dlmf.nist.gov/}{dlmf.nist.gov}.
+\bibitem{archive} Z. Tang and M. Ding. \emph{A Computer-Assisted Proof of
+the Gessel--Lin--Zeng Conjecture}. Research notes, verification programs and
+row summaries, v1.0.0 (2026).
+\href{https://doi.org/10.5281/zenodo.24627463}{doi:10.5281/zenodo.24627463}.
+\href{https://github.com/Tang1206cc/glz-conjecture-proof/tree/8980fd3039e63a0c229b94aaf6b74352ee64e7ae}{Repository and corrected attribution}.
+\end{thebibliography}}
+\end{document}

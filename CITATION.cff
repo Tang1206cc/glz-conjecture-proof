@@ -10,9 +10,6 @@ authors:
   - family-names: Ding
     given-names: Ming
     alias: 丁铭
-doi: "10.5281/zenodo.24627463"
-version: "1.0.0"
-date-released: 2026-11-28
 repository-code: "https://github.com/Tang1206cc/glz-conjecture-proof"
 license: MIT
 keywords:
@@ -32,6 +29,17 @@ preferred-citation:
     - family-names: Ding
       given-names: Ming
       alias: 丁铭
-  doi: "10.5281/zenodo.24627463"
   year: 2026
-  version: "1.0.0"
+  month: 11
+  notes: "English preprint revised 28 November 2026."
+references:
+  - type: data
+    title: "A Computer-Assisted Proof of the Gessel–Lin–Zeng Conjecture"
+    authors:
+      - family-names: Tang
+        given-names: Ziyao
+      - family-names: Ding
+        given-names: Ming
+    version: "1.0.0"
+    doi: "10.5281/zenodo.24627463"
+    notes: "Earlier research archive. The repository records the corrected authorship."
