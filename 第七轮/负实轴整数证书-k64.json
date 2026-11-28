@@ -1,0 +1,521 @@
+{
+  "through": 64,
+  "total": 2016,
+  "polynomials": 2144,
+  "distinct_negative_roots": 135136,
+  "independent_definition_through": 9,
+  "rows": [
+    {
+      "k": 1,
+      "polynomials": 2,
+      "distinct_negative_roots": 1,
+      "determinants": 0,
+      "positive_leaves": 0,
+      "depth": 0
+    },
+    {
+      "k": 2,
+      "polynomials": 3,
+      "distinct_negative_roots": 6,
+      "determinants": 1,
+      "positive_leaves": 5,
+      "depth": 3
+    },
+    {
+      "k": 3,
+      "polynomials": 4,
+      "distinct_negative_roots": 14,
+      "determinants": 2,
+      "positive_leaves": 12,
+      "depth": 4
+    },
+    {
+      "k": 4,
+      "polynomials": 5,
+      "distinct_negative_roots": 25,
+      "determinants": 3,
+      "positive_leaves": 22,
+      "depth": 6
+    },
+    {
+      "k": 5,
+      "polynomials": 6,
+      "distinct_negative_roots": 39,
+      "determinants": 4,
+      "positive_leaves": 34,
+      "depth": 7
+    },
+    {
+      "k": 6,
+      "polynomials": 7,
+      "distinct_negative_roots": 56,
+      "determinants": 5,
+      "positive_leaves": 51,
+      "depth": 9
+    },
+    {
+      "k": 7,
+      "polynomials": 8,
+      "distinct_negative_roots": 76,
+      "determinants": 6,
+      "positive_leaves": 68,
+      "depth": 11
+    },
+    {
+      "k": 8,
+      "polynomials": 9,
+      "distinct_negative_roots": 99,
+      "determinants": 7,
+      "positive_leaves": 89,
+      "depth": 12
+    },
+    {
+      "k": 9,
+      "polynomials": 10,
+      "distinct_negative_roots": 125,
+      "determinants": 8,
+      "positive_leaves": 113,
+      "depth": 14
+    },
+    {
+      "k": 10,
+      "polynomials": 11,
+      "distinct_negative_roots": 154,
+      "determinants": 9,
+      "positive_leaves": 138,
+      "depth": 16
+    },
+    {
+      "k": 11,
+      "polynomials": 12,
+      "distinct_negative_roots": 186,
+      "determinants": 10,
+      "positive_leaves": 168,
+      "depth": 18
+    },
+    {
+      "k": 12,
+      "polynomials": 13,
+      "distinct_negative_roots": 221,
+      "determinants": 11,
+      "positive_leaves": 202,
+      "depth": 20
+    },
+    {
+      "k": 13,
+      "polynomials": 14,
+      "distinct_negative_roots": 259,
+      "determinants": 12,
+      "positive_leaves": 235,
+      "depth": 22
+    },
+    {
+      "k": 14,
+      "polynomials": 15,
+      "distinct_negative_roots": 300,
+      "determinants": 13,
+      "positive_leaves": 275,
+      "depth": 23
+    },
+    {
+      "k": 15,
+      "polynomials": 16,
+      "distinct_negative_roots": 344,
+      "determinants": 14,
+      "positive_leaves": 314,
+      "depth": 25
+    },
+    {
+      "k": 16,
+      "polynomials": 17,
+      "distinct_negative_roots": 391,
+      "determinants": 15,
+      "positive_leaves": 357,
+      "depth": 27
+    },
+    {
+      "k": 17,
+      "polynomials": 18,
+      "distinct_negative_roots": 441,
+      "determinants": 16,
+      "positive_leaves": 400,
+      "depth": 29
+    },
+    {
+      "k": 18,
+      "polynomials": 19,
+      "distinct_negative_roots": 494,
+      "determinants": 17,
+      "positive_leaves": 432,
+      "depth": 31
+    },
+    {
+      "k": 19,
+      "polynomials": 20,
+      "distinct_negative_roots": 550,
+      "determinants": 18,
+      "positive_leaves": 454,
+      "depth": 33
+    },
+    {
+      "k": 20,
+      "polynomials": 21,
+      "distinct_negative_roots": 609,
+      "determinants": 19,
+      "positive_leaves": 482,
+      "depth": 35
+    },
+    {
+      "k": 21,
+      "polynomials": 22,
+      "distinct_negative_roots": 671,
+      "determinants": 20,
+      "positive_leaves": 524,
+      "depth": 37
+    },
+    {
+      "k": 22,
+      "polynomials": 23,
+      "distinct_negative_roots": 736,
+      "determinants": 21,
+      "positive_leaves": 568,
+      "depth": 39
+    },
+    {
+      "k": 23,
+      "polynomials": 24,
+      "distinct_negative_roots": 804,
+      "determinants": 22,
+      "positive_leaves": 596,
+      "depth": 41
+    },
+    {
+      "k": 24,
+      "polynomials": 25,
+      "distinct_negative_roots": 875,
+      "determinants": 23,
+      "positive_leaves": 642,
+      "depth": 43
+    },
+    {
+      "k": 25,
+      "polynomials": 26,
+      "distinct_negative_roots": 949,
+      "determinants": 24,
+      "positive_leaves": 691,
+      "depth": 44
+    },
+    {
+      "k": 26,
+      "polynomials": 27,
+      "distinct_negative_roots": 1026,
+      "determinants": 25,
+      "positive_leaves": 743,
+      "depth": 46
+    },
+    {
+      "k": 27,
+      "polynomials": 28,
+      "distinct_negative_roots": 1106,
+      "determinants": 26,
+      "positive_leaves": 796,
+      "depth": 48
+    },
+    {
+      "k": 28,
+      "polynomials": 29,
+      "distinct_negative_roots": 1189,
+      "determinants": 27,
+      "positive_leaves": 852,
+      "depth": 50
+    },
+    {
+      "k": 29,
+      "polynomials": 30,
+      "distinct_negative_roots": 1275,
+      "determinants": 28,
+      "positive_leaves": 912,
+      "depth": 52
+    },
+    {
+      "k": 30,
+      "polynomials": 31,
+      "distinct_negative_roots": 1364,
+      "determinants": 29,
+      "positive_leaves": 974,
+      "depth": 54
+    },
+    {
+      "k": 31,
+      "polynomials": 32,
+      "distinct_negative_roots": 1456,
+      "determinants": 30,
+      "positive_leaves": 1030,
+      "depth": 56
+    },
+    {
+      "k": 32,
+      "polynomials": 33,
+      "distinct_negative_roots": 1551,
+      "determinants": 31,
+      "positive_leaves": 1092,
+      "depth": 58
+    },
+    {
+      "k": 33,
+      "polynomials": 34,
+      "distinct_negative_roots": 1649,
+      "determinants": 32,
+      "positive_leaves": 1153,
+      "depth": 60
+    },
+    {
+      "k": 34,
+      "polynomials": 35,
+      "distinct_negative_roots": 1750,
+      "determinants": 33,
+      "positive_leaves": 1196,
+      "depth": 62
+    },
+    {
+      "k": 35,
+      "polynomials": 36,
+      "distinct_negative_roots": 1854,
+      "determinants": 34,
+      "positive_leaves": 1253,
+      "depth": 64
+    },
+    {
+      "k": 36,
+      "polynomials": 37,
+      "distinct_negative_roots": 1961,
+      "determinants": 35,
+      "positive_leaves": 1323,
+      "depth": 66
+    },
+    {
+      "k": 37,
+      "polynomials": 38,
+      "distinct_negative_roots": 2071,
+      "determinants": 36,
+      "positive_leaves": 1392,
+      "depth": 68
+    },
+    {
+      "k": 38,
+      "polynomials": 39,
+      "distinct_negative_roots": 2184,
+      "determinants": 37,
+      "positive_leaves": 1462,
+      "depth": 70
+    },
+    {
+      "k": 39,
+      "polynomials": 40,
+      "distinct_negative_roots": 2300,
+      "determinants": 38,
+      "positive_leaves": 1539,
+      "depth": 72
+    },
+    {
+      "k": 40,
+      "polynomials": 41,
+      "distinct_negative_roots": 2419,
+      "determinants": 39,
+      "positive_leaves": 1618,
+      "depth": 74
+    },
+    {
+      "k": 41,
+      "polynomials": 42,
+      "distinct_negative_roots": 2541,
+      "determinants": 40,
+      "positive_leaves": 1692,
+      "depth": 76
+    },
+    {
+      "k": 42,
+      "polynomials": 43,
+      "distinct_negative_roots": 2666,
+      "determinants": 41,
+      "positive_leaves": 1773,
+      "depth": 78
+    },
+    {
+      "k": 43,
+      "polynomials": 44,
+      "distinct_negative_roots": 2794,
+      "determinants": 42,
+      "positive_leaves": 1858,
+      "depth": 80
+    },
+    {
+      "k": 44,
+      "polynomials": 45,
+      "distinct_negative_roots": 2925,
+      "determinants": 43,
+      "positive_leaves": 1938,
+      "depth": 82
+    },
+    {
+      "k": 45,
+      "polynomials": 46,
+      "distinct_negative_roots": 3059,
+      "determinants": 44,
+      "positive_leaves": 2019,
+      "depth": 84
+    },
+    {
+      "k": 46,
+      "polynomials": 47,
+      "distinct_negative_roots": 3196,
+      "determinants": 45,
+      "positive_leaves": 2099,
+      "depth": 86
+    },
+    {
+      "k": 47,
+      "polynomials": 48,
+      "distinct_negative_roots": 3336,
+      "determinants": 46,
+      "positive_leaves": 2180,
+      "depth": 87
+    },
+    {
+      "k": 48,
+      "polynomials": 49,
+      "distinct_negative_roots": 3479,
+      "determinants": 47,
+      "positive_leaves": 2260,
+      "depth": 89
+    },
+    {
+      "k": 49,
+      "polynomials": 50,
+      "distinct_negative_roots": 3625,
+      "determinants": 48,
+      "positive_leaves": 2343,
+      "depth": 91
+    },
+    {
+      "k": 50,
+      "polynomials": 51,
+      "distinct_negative_roots": 3774,
+      "determinants": 49,
+      "positive_leaves": 2422,
+      "depth": 93
+    },
+    {
+      "k": 51,
+      "polynomials": 52,
+      "distinct_negative_roots": 3926,
+      "determinants": 50,
+      "positive_leaves": 2470,
+      "depth": 95
+    },
+    {
+      "k": 52,
+      "polynomials": 53,
+      "distinct_negative_roots": 4081,
+      "determinants": 51,
+      "positive_leaves": 2519,
+      "depth": 97
+    },
+    {
+      "k": 53,
+      "polynomials": 54,
+      "distinct_negative_roots": 4239,
+      "determinants": 52,
+      "positive_leaves": 2586,
+      "depth": 99
+    },
+    {
+      "k": 54,
+      "polynomials": 55,
+      "distinct_negative_roots": 4400,
+      "determinants": 53,
+      "positive_leaves": 2660,
+      "depth": 101
+    },
+    {
+      "k": 55,
+      "polynomials": 56,
+      "distinct_negative_roots": 4564,
+      "determinants": 54,
+      "positive_leaves": 2728,
+      "depth": 103
+    },
+    {
+      "k": 56,
+      "polynomials": 57,
+      "distinct_negative_roots": 4731,
+      "determinants": 55,
+      "positive_leaves": 2809,
+      "depth": 105
+    },
+    {
+      "k": 57,
+      "polynomials": 58,
+      "distinct_negative_roots": 4901,
+      "determinants": 56,
+      "positive_leaves": 2878,
+      "depth": 107
+    },
+    {
+      "k": 58,
+      "polynomials": 59,
+      "distinct_negative_roots": 5074,
+      "determinants": 57,
+      "positive_leaves": 2965,
+      "depth": 109
+    },
+    {
+      "k": 59,
+      "polynomials": 60,
+      "distinct_negative_roots": 5250,
+      "determinants": 58,
+      "positive_leaves": 3049,
+      "depth": 111
+    },
+    {
+      "k": 60,
+      "polynomials": 61,
+      "distinct_negative_roots": 5429,
+      "determinants": 59,
+      "positive_leaves": 3127,
+      "depth": 113
+    },
+    {
+      "k": 61,
+      "polynomials": 62,
+      "distinct_negative_roots": 5611,
+      "determinants": 60,
+      "positive_leaves": 3213,
+      "depth": 115
+    },
+    {
+      "k": 62,
+      "polynomials": 63,
+      "distinct_negative_roots": 5796,
+      "determinants": 61,
+      "positive_leaves": 3308,
+      "depth": 117
+    },
+    {
+      "k": 63,
+      "polynomials": 64,
+      "distinct_negative_roots": 5984,
+      "determinants": 62,
+      "positive_leaves": 3402,
+      "depth": 119
+    },
+    {
+      "k": 64,
+      "polynomials": 65,
+      "distinct_negative_roots": 6175,
+      "determinants": 63,
+      "positive_leaves": 3494,
+      "depth": 121
+    }
+  ]
+}

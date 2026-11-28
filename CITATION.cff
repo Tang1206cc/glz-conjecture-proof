@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite this preprint using the metadata below."
+type: dataset
+title: "A Computer-Assisted Proof of the Gessel–Lin–Zeng Conjecture"
+authors:
+  - family-names: Tang
+    given-names: Ziyao
+    orcid: "https://orcid.org/0009-0001-8184-447X"
+doi: "10.5281/zenodo.24627463"
+version: "1.0.0"
+date-released: 2026-11-28
+repository-code: "https://github.com/Tang1206cc/glz-conjecture-proof"
+preferred-citation:
+  type: report
+  title: "A Computer-Assisted Proof of the Gessel–Lin–Zeng Conjecture"
+  authors:
+    - family-names: Tang
+      given-names: Ziyao
+      orcid: "https://orcid.org/0009-0001-8184-447X"
+  doi: "10.5281/zenodo.24627463"
+  year: 2026
+  version: "1.0.0"

@@ -1,0 +1,83 @@
+{
+  "orders": [
+    353,
+    360
+  ],
+  "independent_definition_through": 9,
+  "polynomials": 2860,
+  "distinct_negative_roots": 1526588,
+  "rows": [
+    {
+      "k": 353,
+      "polynomials": 354,
+      "distinct_negative_roots": 187089,
+      "precision_bits": 1059,
+      "grid_parts": 1416,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "ab0cf3048480cf22d4f452623025b7dfd03ca96c4a6bcbaad5326bddd85d3b49"
+    },
+    {
+      "k": 354,
+      "polynomials": 355,
+      "distinct_negative_roots": 188150,
+      "precision_bits": 1062,
+      "grid_parts": 1420,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "cb7ad1e617b80820e29248e48fa52f9e1b722f415b42cd2bf67dc33790f38131"
+    },
+    {
+      "k": 355,
+      "polynomials": 356,
+      "distinct_negative_roots": 189214,
+      "precision_bits": 1065,
+      "grid_parts": 1424,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "9f27ad40bacbf30f655e91ba43a3bd42516f2b9e96522dc16e8a8b97cc2b970b"
+    },
+    {
+      "k": 356,
+      "polynomials": 357,
+      "distinct_negative_roots": 190281,
+      "precision_bits": 1068,
+      "grid_parts": 1428,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "b762137de649a73f1b6a41f5dea2bc14cece7f4c3426976e81cbf01e0cfab1ca"
+    },
+    {
+      "k": 357,
+      "polynomials": 358,
+      "distinct_negative_roots": 191351,
+      "precision_bits": 1071,
+      "grid_parts": 1432,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "7896881b198949c2905d9afd127f91536e4c76759ded9e0efb4596004a785a7b"
+    },
+    {
+      "k": 358,
+      "polynomials": 359,
+      "distinct_negative_roots": 192424,
+      "precision_bits": 1074,
+      "grid_parts": 1436,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "1640355479776c8507ec1336ff6c2280ab8ad6c32f05e70fb9c952f517210323"
+    },
+    {
+      "k": 359,
+      "polynomials": 360,
+      "distinct_negative_roots": 193500,
+      "precision_bits": 1077,
+      "grid_parts": 1440,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "64a6dedb02ed81fdcb9a937ac720da22d2bb99fb514beeb67b2344ff4f63286f"
+    },
+    {
+      "k": 360,
+      "polynomials": 361,
+      "distinct_negative_roots": 194579,
+      "precision_bits": 1080,
+      "grid_parts": 1444,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "fba2ed145ae379e07210f5fe17f3fef9df0cfc882e12d434656e7c33f8370da2"
+    }
+  ]
+}
