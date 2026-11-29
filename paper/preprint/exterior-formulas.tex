@@ -1,0 +1,207 @@
+\section{Exterior reflection formulas}\label{app:exterior}
+
+Here \(c>0\), \(N=2d+e\), \(d\ge1\), \(e\in\{0,1\}\).
+We use \(R\) for the normalized gamma factor from
+Section~\ref{sec:negative} and list the shape before
+the rate in a gamma distribution. The exterior formulas underlying \eqref{hankel} and the outer
+negative-axis range are derived from the same reversed node product.
+
+\subsection{Reversal and the two gamma variables}\label{en:I}
+
+For integer \(k\ge0\) let \(p_n(k)=[u^n]\prod_{j=1}^k
+(1-ju-cj^2u^2)^{-1}\). The difference equation in \(k\)
+from \eqref{eq:rec} makes \(p_n\) a polynomial in \(k\) of degree
+at most \(2n\), by induction and discrete antidifferentiation
+with \(p_n(0)=0\) for \(n\ge1\). Running the node equation
+backward, including the identity factor at \(k=0\), gives
+\[
+ p_n(-k-1)=[u^n]\prod_{j=1}^k(1+ju-cj^2u^2).
+\]
+For \(|x|>1\), differentiation of the geometric series with
+\(x\partial_x\) gives \(f_N(x)=-\sum_{k\ge1}p_N(-k)x^{-k}\).
+Put \(w=-1/x=\tau^2/(cd^2)\) and
+\(E_k(z)=\prod_{j=1}^k(1-z/(cj)-z^2/(cj^2))\).
+Reversing each quadratic factor gives
+\(p_N(-k-1)=(-c)^k(k!)^2[z^{2k-N}]E_k(z)\).
+Consequently
+\begin{align}
+ P_{N,c}(-1/w)&=-c^d(d!)^2w^{d+1-2N}(1+w)^{2N+1}
+                      {\cal F}(\tau), \label{en:reversal}\\
+ {\cal F}(\tau)&=\sum_{\ell\ge e}\tau^{2\ell}
+  \left(\frac{(d+\ell)!}{d!\,d^\ell}\right)^2
+                       [z^{2\ell-e}]E_{d+\ell}(z). \nonumber
+\end{align}
+
+Let \(A=(1+\sqrt{1+4c})/(2c)\), \(B_0=(\sqrt{1+4c}-1)/(2c)\),
+so \(A-B_0=1/c\), \(AB_0=1/c\). The factors in \(E_k\) are
+\((1-Az/j)(1+B_0z/j)\).
+For independent \(X,Y\sim\operatorname{Gamma}(d+1,1)\) set
+\[
+ H(z;X,Y)=\frac{X^{-Az}Y^{B_0z}}{\Gamma(1-Az)\Gamma(1+B_0z)},
+ \qquad \xi=\frac{\tau\sqrt{XY}}d .
+\]
+The gamma moment identity gives
+\[
+ \left(\frac{(d+\ell)!}{d!\,d^\ell}\right)^2 E_{d+\ell}(z)
+    =\mathbb E[(XY/d^2)^\ell H(z;X,Y)]
+\]
+near \(z=0\). For sufficiently small \(|\tau|/d\), Cauchy's formula
+allows extraction and summation inside the integrals, giving
+\begin{equation}\label{en:double-gamma}
+ {\cal F}(\tau)
+ =\tfrac12\,\mathbb E[\xi^e\{H(\xi;X,Y)+(-1)^eH(-\xi;X,Y)\}].
+\end{equation}
+For convergence, set \(s=2|\tau|/d\) and bound \(H\) on the circle
+of radius \(R_0=s\sqrt{XY}\). Reflection and uniform Stirling
+give \(|\Gamma(1-\omega)^{-1}|\le C e^{C|\omega|}
+(1+|\omega|)^{\Re\omega}\) for all \(\omega\). On the circle
+this bounds \(|H|\) by
+\[
+ C\exp\!\left(CR_0+CR_0|\log((1+R_0)/X)|
+                   +CR_0|\log((1+R_0)/Y)|\right)
+ \le C'\exp\bigl(C's(1+|\log s|)(X+Y)\bigr).
+\]
+The last step uses \(R_0\log(1+1/R_0)\le1\) and
+\(\sqrt{XY}|\log(X/Y)|\le C(X+Y)\).
+The coefficient series is dominated by this bound times
+a constant multiple of \(|\xi|^e\), since the circle radius is
+\(2|\xi|\). The gamma density absorbs this growth for small
+\(s\). The argument may be applied at each fixed \(c>0\).
+This suffices to start the analytic continuations below.
+
+\subsection{The negative-axis reflected pair}\label{en:exterior-negative}
+
+For \(x=-r\) use \(\tau=db\), \(b=\sqrt{c/r}\), and write
+\(D_b=(A-B_0)(1-\log b)-A\log A+B_0\log B_0\).
+For small \(b>0\), reflection of each reciprocal gamma factor
+in \eqref{en:double-gamma} gives a real result equal to
+\(\tfrac12\Im(I_++(-1)^e I_-)\), where
+\begin{align*}
+ I_+&=\mathbb E\!\left[\xi^e X^{-A\xi}Y^{B_0\xi}
+ \frac{\Gamma(A\xi)e^{i\pi A\xi}}{\pi\Gamma(1+B_0\xi)}\right],\\
+ I_-&=\mathbb E\!\left[\xi^e X^{A\xi}Y^{-B_0\xi}
+ \frac{\Gamma(B_0\xi)e^{i\pi B_0\xi}}{\pi\Gamma(1+A\xi)}\right].
+\end{align*}
+Substitute \(X=dq e^u\), \(Y=dq e^{-u}\), whose Jacobian is
+\(2d^2q\). Then \(\xi=dbq\).
+In \(I_-\) the ratio \(\Gamma(B_0\xi)/\Gamma(1+A\xi)\) is
+\[
+ \frac{R(B_0\xi)}{R(A\xi)}\,
+ \frac{\exp(\xi[B_0\log(B_0\xi)-A\log(A\xi)+A-B_0])}
+      {\sqrt{AB_0}\,\xi}.
+\]
+Combining with the density and the monomials in \(X,Y\)
+gives exponent parameter
+\(2\cosh u-b[D_b+(A+B_0)u]-i\pi bB_0\).
+For \(I_+\), exchange \(A,B_0\) in the ratio and reverse \(u\).
+Its parameter is \(2\cosh u+bD_b-b(A+B_0)u-i\pi b A\).
+Both real actions now have their minimum at
+\(u_0=\operatorname{arsinh}(b(A+B_0)/2)\).
+The common positive factor is
+\(2d^{2d+2}(db)^{e-1}/(\pi\Gamma(d+1)^2\sqrt{AB_0})\).
+
+In the variables \(\eta=1/a,\ \kappa=\sqrt{a/r}\), put
+\[
+ \begin{gathered}
+ y_0=\kappa(1+\eta)/2,\quad
+ L=\kappa[(1-\eta)(1-\log\kappa)+\eta\log\eta],\quad
+ R_0=2\cosh u_0-2y_0u_0,\quad
+ u_0=\operatorname{arsinh} y_0,\\
+ Z=R_0-L-i\pi\kappa\eta,\qquad
+ \Delta=2L-i\pi\kappa(1-\eta),\\
+ s(u)=2\cosh u-2y_0u-R_0,\qquad
+ w(q)=R(d\kappa\eta q)/R(d\kappa q).
+ \end{gathered}
+\]
+Here \(bA=\kappa,\ bB_0=\kappa\eta,\ bD_b=L\).
+Collecting \(I_-+(-1)^e I_+\) and using the sign of
+\eqref{en:reversal} gives
+\begin{align}
+ {\cal I}&=\int_{\mathbb R}\int_0^\infty
+    q^N e^{-dq(Z+s(u))}
+     \bigl[w(q)+(-1)^e e^{-d\Delta q}w(q)^{-1}\bigr]\,dq\,du,
+ \label{en:outer-negative}\\
+ \operatorname{sgn}P_{N,c}(-r)
+   &=(-1)^{N+1}\operatorname{sgn}\Im{\cal I} .\nonumber
+\end{align}
+The identity \(Z=\kappa\eta(h_a-i\pi)\) follows from
+\eqref{en:h-b} with \(b=a\) there. In detail,
+\(g_a=1/y_0\), \(z_a=e^{-u_0}\), and
+\(1-z_a^2=2y_0e^{-u_0}\).
+Substitution gives
+\(\kappa\eta h_a=2\cosh u_0-2y_0u_0-bD_b\).
+When \(R_0\pm L>0\), both real exponents in the original
+integrals are strictly positive before continuation, with
+growth comparable to \(\cosh u\) at the ends. The gamma
+ratios stay bounded at zero and infinity for fixed positive
+parameters. The corresponding integral identity (including
+the elementary factors) continues over any connected interval
+of \(\kappa>0\) where these bounds hold, by local holomorphy
+and uniqueness. The left side is the polynomial evaluated
+at \(-a/\kappa^2\). This argument also passes \(r=1\), since it
+only uses the exterior series for the initial sufficiently
+large \(r\).
+
+\subsection{The positive-axis reflected difference}\label{en:exterior-positive}
+
+Let \(x>x_*=1+(4c)^{-1}\), \(b=\sqrt{c/x}\),
+\(\nu=b(A+B_0)/2\), \(\sigma=(A-B_0)/(A+B_0)\).
+Then \(0<\nu,\sigma<1\) and the variable in
+\eqref{en:reversal} is \(\tau=idb\). In \eqref{en:double-gamma},
+\({\cal F}(idb)=(db)^e\Re(i^e{\cal M})\), where
+\({\cal M}=\mathbb E[q^e H(idbq;X,Y)]\), \(q=\sqrt{XY}/d\).
+Indeed the second term conjugates the first before parity
+projection. The remaining real factor in \eqref{en:reversal}
+has sign \((-1)^d\).
+With \(W,\Delta\) as in Section~\ref{sec:positive}
+(\(\Delta=2\pi\nu(1+\sigma)\)), put
+\(A_1=d\nu(1+\sigma)=dAb\), \(G_1=d\nu(1-\sigma)=dB_0b\).
+On reflecting \(1/\Gamma(1-iA dbq)\), the factor
+\(\sin(i\pi A dbq)=i(e^{\pi A dbq}-e^{-\pi A dbq})/2\)
+splits the integral in two. The same Jacobian as before gives
+\begin{align}
+ {\cal M}&=K\int_{\mathbb R}\{J(C(u))-J(C(u)+\Delta)\}\,du,
+       \qquad K=\frac{2d^{2d+2}}{2\pi\sqrt{AB_0}\,db\,\Gamma(d+1)^2},\label{en:outer-positive}\\
+ C(u)&=2\cosh u-\pi\nu+i(W+2\nu u), \qquad
+ J(C)=\int_0^\infty q^N e^{-dqC}\,\frac{R(iA_1q)}{R(iG_1q)}\,dq .
+ \nonumber
+\end{align}
+In obtaining the real part of \(C\), \(\log(i dbq)\) contributes
+\(i\pi/2\), and combining with the positive exponential of the
+sine gives \(+\pi\nu\) in the weight. The imaginary part
+uses \(bD_b=W\), verified using \(b(A-B_0)=2\nu\sigma\) and
+\[
+ \int_0^\sigma-\log(1-t^2)\,dt
+ =2\sigma-(1+\sigma)\log(1+\sigma)+(1-\sigma)\log(1-\sigma).
+\]
+This also proves \(W>0\).
+
+For small \(b\), shift the real \(u\)-axis to
+\(u=v_0-i\eta(v_0)\), where
+\(\sin\eta=\nu v_0/\sinh v_0\) and \(\eta(0)=\arcsin\nu\).
+This yields \(\Im C=W\); its real part is
+\(2\cosh v_0\cos\eta+2\nu\eta-\pi\nu\), strictly increasing
+in \(|v_0|\) from the positive value
+\(R_*=2(\sin\beta-\nu\beta)\), \(\beta=\arccos\nu\).
+Indeed \(\eta'<0\) for \(v_0>0\) and
+\(\cosh v_0\sin\eta=\nu v_0\coth v_0>\nu\).
+The shift is justified by positive real parts for sufficiently
+small \(b\) and exponential decay on the vertical ends.
+On the new contour the integrand is locally holomorphic
+in \(b\) at each \(0<\nu<1\), by holding that contour fixed
+in a small neighborhood and using the strict bound on
+\(\Re C\) and its growth at both ends. Equation~\eqref{en:outer-positive}
+therefore holds throughout this interval by continuation.
+The radial integrand is analytic between each ray
+used below. In the upper \(C\) half-plane define \(J(C)\) by
+rotation to \(q=-it\), \(t>0\). The large arcs decay, and
+the small arcs vanish by the bounded gamma ratio and
+\(q^N\). This agrees with the original \(J\) on the first
+quadrant and makes \(J\) holomorphic in \(\Im C>0\).
+It can also be represented on the ray \(\arg q=-\arg C\)
+by the same deformation. For fixed parameters it is
+\(O(|C|^{-N-1})\) there, since the rotated gamma ratio has
+bounded modulus in the closed right half-plane of its
+arguments. These bounds permit the contour changes in the
+positive-axis estimates below. In the shifted variable
+\(z=u+i\pi/2\), the exponent is \(C(z)=i(W+2\nu z-2\sinh z)\).

@@ -1,0 +1,121 @@
+Internal computational checks for the GLZ preprint
+Revised 28 November 2026
+
+Python 3.14.6, python-flint 0.9.0, mpmath 1.3.0. Assertions enabled.
+
+python paper/check_manuscript.py
+Definition and rational Sturm chain: 90 columns, 1002 negative roots.
+Direct word enumeration through order 3: 3,651 admissible words.
+Independent quadratic node-product comparisons: 60.
+Archive summaries: 11 files, 416 rows, 87152 columns, 36168496 roots.
+
+python 第七轮/verify_diagonal_path_support.py
+Exact path expansions: 72. Strict spectral endpoints: 2.
+
+负实轴整数证书-k64.json | replay matched all archived JSON fields
+2,144 columns, 135,136 negative roots.
+SHA-256 of the freshly generated JSON: bc199e4b7de998c9d8f8db90d342d6c314c9b020cf46ea336608dbe51585e42e
+
+实际单根符号证书-k65-128.json | replay matched all archived JSON fields
+6,240 columns, 929,760 negative roots.
+SHA-256 of the freshly generated JSON: 3d17ff632d66ab25dd02ba9449fbf976e43accb236a5eea35e840bbaa288b3dd
+
+python paper/replay_finite_remainder.py --workers 5
+Verified through order 80.
+Verified through order 96.
+Verified through order 112.
+Verified through order 128.
+Verified through order 144.
+Verified through order 160.
+Verified through order 176.
+Verified through order 192.
+Verified through order 208.
+Verified through order 224.
+Verified through order 240.
+Verified through order 256.
+Verified through order 272.
+Verified through order 288.
+Verified through order 304.
+Verified through order 320.
+Verified through order 336.
+Verified through order 352.
+Verified through order 368.
+Verified through order 384.
+Verified through order 399.
+Arb replay: 38,055 columns, 10,511,165 distinct negative roots.
+Including the integer segment: 40,199 columns, 10,646,301 roots.
+
+python 第十一轮/verify_effective_airy_turn.py
+probe 1: main >= [0.40435366 +/- 3.38e-9], error <= [0.031599264 +/- 3.76e-10], phase gap in [[3.8780663 +/- 4.72e-8], [3.9268981 +/- 1.24e-8]]
+probe 2: main >= [0.36709563 +/- 4.12e-9], error <= [0.077629062 +/- 2.16e-10], phase gap in [[6.9911918 +/- 2.26e-8], [7.1219045 +/- 4.97e-8]]
+probe 3: main >= [0.34538435 +/- 7.85e-10], error <= [0.14609566 +/- 1.16e-9], phase gap in [[10.083040 +/- 2.77e-7], [10.328060 +/- 1.85e-7]]
+probe 4: main >= [0.33032375 +/- 4.43e-9], error <= [0.23703784 +/- 2.92e-9], phase gap in [[13.158411 +/- 3.05e-7], [13.548827 +/- 4.53e-8]]
+
+python 第十一轮/verify_effective_positive_saddle.py
+Near-turn constants and Gaussian–Airy overlap verified.
+Far-region inverse, amplitude, and reflection constants verified.
+
+python 第十二轮/verify_negative_common_beta.py
+Local inverse bound and total normalized variation below 4 verified
+Variation above 1/256, including the tail: at most [2.5889463124127736170609410112 +/- 3.52e-29]
+Elementary Gamma and phase margins of both right windows verified
+
+python 第十二轮/verify_negative_gamma_bounds.py
+r/a >= 1: main [0.11327938398621067308313278973633184896 +/- 8.64e-39], Jacobian [0.02766709866448724485850262228292300829 +/- 3.14e-39], tail [0.0358128884363093914221586343268003878 +/- 3.40e-38]
+r/a >= 1/2: main [0.03940679431159430542675248529485582525 +/- 3.15e-39], Jacobian [0.002231084634179414619547898322791647468 +/- 1.96e-40], tail [5.8038757917008955844722014386323104e-8 +/- 3.76e-43]
+All 40,000 sector cells passed
+All 25,600 constrained cells for h >= 1 passed
+h >= 1, a <= 8/3: main [0.5115970199148519265087318381311291424 +/- 5.06e-38], Jacobian [0.003715716670362026189455599900126372146 +/- 2.38e-40], tail [8.6684052959969609627971325482304813e-6 +/- 3.60e-41]
+All 90,000 constrained cells for h >= 1 and a <= 8 passed
+h >= 1, a <= 8: main [0.6254732779718580812022627722420677625 +/- 4.19e-38], Jacobian [0.0010123004981001889369409837272292832392 +/- 4.30e-41], tail [2.49712697225049355587277158421756657e-13 +/- 6.09e-49]
+
+python 第十三轮/verify_barnes_half_radius.py
+Gaussian error [0.30778392894743027870769676618384840401396821943 +/- 6.85e-48]
+periodic error [0.08850860186458745363189153559544978299562131845 +/- 3.71e-48]
+weighted Gamma left tail [3.49950351146186031769383526346346280850443423e-6 +/- 2.97e-51]
+slow-wave relative error [4.5305767288353838950087399118317204702121005133e-48 +/- 3.05e-95]
+
+python 第十二轮/verify_poisson_negative_brackets.py
+Poisson numerical bounds verified
+N=364, a=100000000: 31 negative Poisson brackets
+N=364, a=9: 31 negative Poisson brackets
+N=364, a=2: 31 negative Poisson brackets
+N=364, a=3/2: 31 negative Poisson brackets
+N=364, a=1329227995784915872903807060280344577/1329227995784915872903807060280344576: 31 negative Poisson brackets
+N=400, a=100000000: 33 negative Poisson brackets
+N=400, a=9: 33 negative Poisson brackets
+N=400, a=2: 33 negative Poisson brackets
+N=400, a=3/2: 33 negative Poisson brackets
+N=400, a=1329227995784915872903807060280344577/1329227995784915872903807060280344576: 33 negative Poisson brackets
+N=401, a=100000000: 33 negative Poisson brackets
+N=401, a=9: 33 negative Poisson brackets
+N=401, a=2: 33 negative Poisson brackets
+N=401, a=3/2: 33 negative Poisson brackets
+N=401, a=1329227995784915872903807060280344577/1329227995784915872903807060280344576: 33 negative Poisson brackets
+485 independent negative-axis sign brackets
+
+python 第十三轮/verify_barnes_residual.py --root-counts
+All uniform scalar inequalities passed at their extremal bounds.
+Barnes connection replay matched at three parameters.
+N=400, a=65: 399 negative brackets
+N=400, c=65/4096: 200 roots in positive sign brackets
+N=400, a=128: 399 negative brackets
+N=400, c=128/16129: 200 roots in positive sign brackets
+N=400, a=1000: 399 negative brackets
+N=400, c=1000/998001: 200 roots in positive sign brackets
+N=400, a=100000: 399 negative brackets
+N=400, c=100000/9999800001: 200 roots in positive sign brackets
+N=400, a=10000000: 399 negative brackets
+N=400, c=10000000/99999980000001: 200 roots in positive sign brackets
+N=401, a=65: 400 negative brackets
+N=401, c=65/4096: 200 roots in positive sign brackets
+N=401, a=128: 400 negative brackets
+N=401, c=128/16129: 200 roots in positive sign brackets
+N=401, a=1000: 400 negative brackets
+N=401, c=1000/998001: 200 roots in positive sign brackets
+N=401, a=100000: 400 negative brackets
+N=401, c=100000/9999800001: 200 roots in positive sign brackets
+N=401, a=10000000: 400 negative brackets
+N=401, c=10000000/99999980000001: 200 roots in positive sign brackets
+5995 certified disjoint root brackets.
+

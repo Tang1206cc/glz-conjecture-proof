@@ -1,0 +1,587 @@
+{
+  "orders": [
+    193,
+    256
+  ],
+  "independent_definition_through": 9,
+  "polynomials": 14432,
+  "distinct_negative_roots": 4878304,
+  "rows": [
+    {
+      "k": 193,
+      "polynomials": 194,
+      "distinct_negative_roots": 55969,
+      "precision_bits": 579,
+      "grid_parts": 776,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "8d952cf3b2e9ab212c74d83b281c3d6ba9a804436f7f1500992d74a4ca1b2dab"
+    },
+    {
+      "k": 194,
+      "polynomials": 195,
+      "distinct_negative_roots": 56550,
+      "precision_bits": 582,
+      "grid_parts": 780,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "1a669a4222c30da8765b592477aaf7a97b17a612430d5dfdf9c32124d4b71503"
+    },
+    {
+      "k": 195,
+      "polynomials": 196,
+      "distinct_negative_roots": 57134,
+      "precision_bits": 585,
+      "grid_parts": 784,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "8a7c804c43866fb9a39133755a034d3d9d768616feead97e72164535d1418cd2"
+    },
+    {
+      "k": 196,
+      "polynomials": 197,
+      "distinct_negative_roots": 57721,
+      "precision_bits": 588,
+      "grid_parts": 788,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "a8edeb68e09512ccdd8b5c819b971e87d14609c19736b739e3bb0ea2e5a10b02"
+    },
+    {
+      "k": 197,
+      "polynomials": 198,
+      "distinct_negative_roots": 58311,
+      "precision_bits": 591,
+      "grid_parts": 792,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "2b46fdfb6610ef2947f37bc4f947e0ae4800053c5c2ca00e47de2e53e0744096"
+    },
+    {
+      "k": 198,
+      "polynomials": 199,
+      "distinct_negative_roots": 58904,
+      "precision_bits": 594,
+      "grid_parts": 796,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "18429c4b14c7b4bc608aab5038f68910fe8a17137bd3915479cd0e1d75487250"
+    },
+    {
+      "k": 199,
+      "polynomials": 200,
+      "distinct_negative_roots": 59500,
+      "precision_bits": 597,
+      "grid_parts": 800,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "2e3d417df38886c2ae1abd66b6921c9156933fe2709b2503e958ba0d2eb3f726"
+    },
+    {
+      "k": 200,
+      "polynomials": 201,
+      "distinct_negative_roots": 60099,
+      "precision_bits": 600,
+      "grid_parts": 804,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "034f88ceb9e47049736c8dbc0117b6549e73409ea7e4065b47d4ad6259867e48"
+    },
+    {
+      "k": 201,
+      "polynomials": 202,
+      "distinct_negative_roots": 60701,
+      "precision_bits": 603,
+      "grid_parts": 808,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "69a51a24757be064b13a2260529be694bf6cfb0492386134382b33b8a4ee31f4"
+    },
+    {
+      "k": 202,
+      "polynomials": 203,
+      "distinct_negative_roots": 61306,
+      "precision_bits": 606,
+      "grid_parts": 812,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "8ddfa7713de90fe9cf5c4a6d8b9e6e668c3d729b73a7ce5c28151c95c03d15c8"
+    },
+    {
+      "k": 203,
+      "polynomials": 204,
+      "distinct_negative_roots": 61914,
+      "precision_bits": 609,
+      "grid_parts": 816,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "bfea3a19b9282993f3bae55a211762fb529ebfa784ac7a9e04d4bcd9a752b25d"
+    },
+    {
+      "k": 204,
+      "polynomials": 205,
+      "distinct_negative_roots": 62525,
+      "precision_bits": 612,
+      "grid_parts": 820,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "0fc3d505e1235f1a665775f31c0f65a1f8b3b18e4d64e4dca5ee331776297c95"
+    },
+    {
+      "k": 205,
+      "polynomials": 206,
+      "distinct_negative_roots": 63139,
+      "precision_bits": 615,
+      "grid_parts": 824,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "01f673b8e4cbcefe39edb36799d2ce7cd9920d9b97378e257ad25c20d6850973"
+    },
+    {
+      "k": 206,
+      "polynomials": 207,
+      "distinct_negative_roots": 63756,
+      "precision_bits": 618,
+      "grid_parts": 828,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "1663be280a53c8ed2e13d2c8577c146271ade67f4ea01ffe8fb08a96ab4a3181"
+    },
+    {
+      "k": 207,
+      "polynomials": 208,
+      "distinct_negative_roots": 64376,
+      "precision_bits": 621,
+      "grid_parts": 832,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "71007c658467c51baaeaee7d309edf5c4b14a45256cf30d20d2efe3de0838cb5"
+    },
+    {
+      "k": 208,
+      "polynomials": 209,
+      "distinct_negative_roots": 64999,
+      "precision_bits": 624,
+      "grid_parts": 836,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "c1987aa8e772b219998e4efe585911e3aa3ad0f46535530a74d48b6b16277d0d"
+    },
+    {
+      "k": 209,
+      "polynomials": 210,
+      "distinct_negative_roots": 65625,
+      "precision_bits": 627,
+      "grid_parts": 840,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "300b0f295b9292f90ce874a129ba937463fee1e3d3c6f46c02bb76742d63930f"
+    },
+    {
+      "k": 210,
+      "polynomials": 211,
+      "distinct_negative_roots": 66254,
+      "precision_bits": 630,
+      "grid_parts": 844,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "ab453018aa37c381f188a04a5aa0aa5464f28e3459a0ed4f7557041bb0c0b580"
+    },
+    {
+      "k": 211,
+      "polynomials": 212,
+      "distinct_negative_roots": 66886,
+      "precision_bits": 633,
+      "grid_parts": 848,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "a22336f47e82db731463f3ae84c2faa4798e5a6b8d3e59a5ecb55064b0eced51"
+    },
+    {
+      "k": 212,
+      "polynomials": 213,
+      "distinct_negative_roots": 67521,
+      "precision_bits": 636,
+      "grid_parts": 852,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "99c6d0a95e2321e1abb9f27dc9eacf81b8b9385a5665ffde09d8049117ae0a2d"
+    },
+    {
+      "k": 213,
+      "polynomials": 214,
+      "distinct_negative_roots": 68159,
+      "precision_bits": 639,
+      "grid_parts": 856,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "b7ad13fb59871e4d9a1aa7d964707d5ebf8acdca4e79cefd47c35ccee44551a5"
+    },
+    {
+      "k": 214,
+      "polynomials": 215,
+      "distinct_negative_roots": 68800,
+      "precision_bits": 642,
+      "grid_parts": 860,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "30534a856b827d987ff206fff495b4f6ef67e6c6254d0acf8fe7706d0aaaa151"
+    },
+    {
+      "k": 215,
+      "polynomials": 216,
+      "distinct_negative_roots": 69444,
+      "precision_bits": 645,
+      "grid_parts": 864,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "2cfd2216125a220c1e5cd9cc8faed8857232661f59fa6ce03a4434868da5bbb5"
+    },
+    {
+      "k": 216,
+      "polynomials": 217,
+      "distinct_negative_roots": 70091,
+      "precision_bits": 648,
+      "grid_parts": 868,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "812eb05048f2b2170891727e1d60e71194826a6fc7b6cc290b6e5f79cddcf60b"
+    },
+    {
+      "k": 217,
+      "polynomials": 218,
+      "distinct_negative_roots": 70741,
+      "precision_bits": 651,
+      "grid_parts": 872,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "516d57cf0492075b684c56f9ad21b073da7918e7217f96687a334db748a7a4e4"
+    },
+    {
+      "k": 218,
+      "polynomials": 219,
+      "distinct_negative_roots": 71394,
+      "precision_bits": 654,
+      "grid_parts": 876,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "cb67b6587477cf7b9b3871cb92b1c29d353071b81baad3cc1f402c3af545cc3f"
+    },
+    {
+      "k": 219,
+      "polynomials": 220,
+      "distinct_negative_roots": 72050,
+      "precision_bits": 657,
+      "grid_parts": 880,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "96cfe6dbc04e8fb5bf306c66cd8fd9e2fe2785ad08818e022218d9b0604d87e6"
+    },
+    {
+      "k": 220,
+      "polynomials": 221,
+      "distinct_negative_roots": 72709,
+      "precision_bits": 660,
+      "grid_parts": 884,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "064d8508ca760e18047cd55f575b90b6d726f39ec807e396dd29d4880c03a71b"
+    },
+    {
+      "k": 221,
+      "polynomials": 222,
+      "distinct_negative_roots": 73371,
+      "precision_bits": 663,
+      "grid_parts": 888,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "42aae348b66d290db396568f4632dbf9f86d098e1a51d1f74446e34483a3e971"
+    },
+    {
+      "k": 222,
+      "polynomials": 223,
+      "distinct_negative_roots": 74036,
+      "precision_bits": 666,
+      "grid_parts": 892,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "89a63ba71b57e4c8c547e9c76b7f32022cf4c9e9398e8cfe803384f2abca313d"
+    },
+    {
+      "k": 223,
+      "polynomials": 224,
+      "distinct_negative_roots": 74704,
+      "precision_bits": 669,
+      "grid_parts": 896,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "e9b166eb2d545ee939561d5514bd938e36c3c6495c0d37f08ce47e5e8801f74c"
+    },
+    {
+      "k": 224,
+      "polynomials": 225,
+      "distinct_negative_roots": 75375,
+      "precision_bits": 672,
+      "grid_parts": 900,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "ec5c222425d21088420f1a2e2864cf4abd808645f14fdf7868fd1627dfd1d5d2"
+    },
+    {
+      "k": 225,
+      "polynomials": 226,
+      "distinct_negative_roots": 76049,
+      "precision_bits": 675,
+      "grid_parts": 904,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "96d2848afbd7fe5c751755a8e1d02413695fad74d8c0afe78c6f8079c499a3cd"
+    },
+    {
+      "k": 226,
+      "polynomials": 227,
+      "distinct_negative_roots": 76726,
+      "precision_bits": 678,
+      "grid_parts": 908,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "734ed95226466075295cc732643d4bdd3cef5cc91ae9ccf52d03bd360e61eb8c"
+    },
+    {
+      "k": 227,
+      "polynomials": 228,
+      "distinct_negative_roots": 77406,
+      "precision_bits": 681,
+      "grid_parts": 912,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "3d9ff4ddd4b66c04ef714ddeb2efebe67eb28d5362b897e15a2541aa95142bbe"
+    },
+    {
+      "k": 228,
+      "polynomials": 229,
+      "distinct_negative_roots": 78089,
+      "precision_bits": 684,
+      "grid_parts": 916,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "6bc1f323c13f3764b14629fadc72bcf07b4c49af5370225a59f51c2990c79ce4"
+    },
+    {
+      "k": 229,
+      "polynomials": 230,
+      "distinct_negative_roots": 78775,
+      "precision_bits": 687,
+      "grid_parts": 920,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "c13b15dfe6b69e469ee869aa99e51c6bed982d518d18b144d215a516a34f30bf"
+    },
+    {
+      "k": 230,
+      "polynomials": 231,
+      "distinct_negative_roots": 79464,
+      "precision_bits": 690,
+      "grid_parts": 924,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "c45ffb3456da0868d235fce430706e24a1facd009ed42d51a95a015d74338a7b"
+    },
+    {
+      "k": 231,
+      "polynomials": 232,
+      "distinct_negative_roots": 80156,
+      "precision_bits": 693,
+      "grid_parts": 928,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "e900bac60abcc4b9a8d5e059158cd1299b981dd944dfd747e7bd3ddc4ffec28e"
+    },
+    {
+      "k": 232,
+      "polynomials": 233,
+      "distinct_negative_roots": 80851,
+      "precision_bits": 696,
+      "grid_parts": 932,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "03744fb2617566dfc46bc8447e6d5715a411a3b00568022183b7dbfe81ee6315"
+    },
+    {
+      "k": 233,
+      "polynomials": 234,
+      "distinct_negative_roots": 81549,
+      "precision_bits": 699,
+      "grid_parts": 936,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "4d7eea6f3f7154a70e68933c95f29dc2553c34bcac5db3a5e52ede178542590c"
+    },
+    {
+      "k": 234,
+      "polynomials": 235,
+      "distinct_negative_roots": 82250,
+      "precision_bits": 702,
+      "grid_parts": 940,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "a503778209a0e00cd76db291a7220ac82842fc27c833ab22b6bba93e65d636bf"
+    },
+    {
+      "k": 235,
+      "polynomials": 236,
+      "distinct_negative_roots": 82954,
+      "precision_bits": 705,
+      "grid_parts": 944,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "f3f81bacac87db78ff6732c26dcab97c83f4bb94c96dfba380e169fe7a18a264"
+    },
+    {
+      "k": 236,
+      "polynomials": 237,
+      "distinct_negative_roots": 83661,
+      "precision_bits": 708,
+      "grid_parts": 948,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "0bdc793c6017dff66a198112c73ceedd16d0278efe0b422925f9c00ef649bd96"
+    },
+    {
+      "k": 237,
+      "polynomials": 238,
+      "distinct_negative_roots": 84371,
+      "precision_bits": 711,
+      "grid_parts": 952,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "a405ce2c1408e5137193ffbc13f2be4b3a63a02827a5ad19a59ac661865fafe5"
+    },
+    {
+      "k": 238,
+      "polynomials": 239,
+      "distinct_negative_roots": 85084,
+      "precision_bits": 714,
+      "grid_parts": 956,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "3bb0bf18e701e8124d807d8a57fe00a2a42d74a5bd1ecee6040e2ae83f4c4bff"
+    },
+    {
+      "k": 239,
+      "polynomials": 240,
+      "distinct_negative_roots": 85800,
+      "precision_bits": 717,
+      "grid_parts": 960,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "82e893a186d8c8b6bd0b638c7ca80c224b22b32cebf9b116593fe77ea5a112ba"
+    },
+    {
+      "k": 240,
+      "polynomials": 241,
+      "distinct_negative_roots": 86519,
+      "precision_bits": 720,
+      "grid_parts": 964,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "7f593705a9ea70b046beff93ded449cdeec305df8bfe126391859c4472e9df2e"
+    },
+    {
+      "k": 241,
+      "polynomials": 242,
+      "distinct_negative_roots": 87241,
+      "precision_bits": 723,
+      "grid_parts": 968,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "55e927336ada9dc4e155e82cd3c37f14aa2b690f7384949d0c9118d4aa888f22"
+    },
+    {
+      "k": 242,
+      "polynomials": 243,
+      "distinct_negative_roots": 87966,
+      "precision_bits": 726,
+      "grid_parts": 972,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "101c2b249d7de4fc2ec502245c93a17e4bd427d3ce517dd02e886fcc3f9259b7"
+    },
+    {
+      "k": 243,
+      "polynomials": 244,
+      "distinct_negative_roots": 88694,
+      "precision_bits": 729,
+      "grid_parts": 976,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "05fc9762934ef6431c2c57ee99ca85e92d3c90ecf92b07e6645512f52a165574"
+    },
+    {
+      "k": 244,
+      "polynomials": 245,
+      "distinct_negative_roots": 89425,
+      "precision_bits": 732,
+      "grid_parts": 980,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "b3be21f122138d48c138ed10a220b63b59af225fd37d121528d0bd1d4f5ef5b7"
+    },
+    {
+      "k": 245,
+      "polynomials": 246,
+      "distinct_negative_roots": 90159,
+      "precision_bits": 735,
+      "grid_parts": 984,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "b8a412772bdaaf890d92d8a11034612b8d8392aa2eb6964d3bd8b83ce83f48a5"
+    },
+    {
+      "k": 246,
+      "polynomials": 247,
+      "distinct_negative_roots": 90896,
+      "precision_bits": 738,
+      "grid_parts": 988,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "6accec3c1e4edbf68157f8346385a567ac8c04b7972b7917cbacb2ffe153b20c"
+    },
+    {
+      "k": 247,
+      "polynomials": 248,
+      "distinct_negative_roots": 91636,
+      "precision_bits": 741,
+      "grid_parts": 992,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "19ca6bd20295df9256ddcc8a74ee92c9636455752b734d3f5a09e45e8f757618"
+    },
+    {
+      "k": 248,
+      "polynomials": 249,
+      "distinct_negative_roots": 92379,
+      "precision_bits": 744,
+      "grid_parts": 996,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "49f3d5d00dc92d73dc2ac40a16400837c4cbb22a871188fec43133d82eae4e08"
+    },
+    {
+      "k": 249,
+      "polynomials": 250,
+      "distinct_negative_roots": 93125,
+      "precision_bits": 747,
+      "grid_parts": 1000,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "a296a3c0600464d29aace67a1b514c7bc4c79996e9daf103eccec617f3acb84e"
+    },
+    {
+      "k": 250,
+      "polynomials": 251,
+      "distinct_negative_roots": 93874,
+      "precision_bits": 750,
+      "grid_parts": 1004,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "05d6173db676e1839ad29dc2525439e9654627ca0edd8df69c5930ae3ac1a007"
+    },
+    {
+      "k": 251,
+      "polynomials": 252,
+      "distinct_negative_roots": 94626,
+      "precision_bits": 753,
+      "grid_parts": 1008,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "cfa9f7d56a660e4ba412fa590a74e01df7def995af2938a715eaf64b4e188b78"
+    },
+    {
+      "k": 252,
+      "polynomials": 253,
+      "distinct_negative_roots": 95381,
+      "precision_bits": 756,
+      "grid_parts": 1012,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "f8cda6151efc086559ac9fe513febbf3d0d0c6dca0bac2d5f2e35cb880d1cee0"
+    },
+    {
+      "k": 253,
+      "polynomials": 254,
+      "distinct_negative_roots": 96139,
+      "precision_bits": 759,
+      "grid_parts": 1016,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "07301a5a4337723c40a6336004e7a814786f96acae776261229d644cda085631"
+    },
+    {
+      "k": 254,
+      "polynomials": 255,
+      "distinct_negative_roots": 96900,
+      "precision_bits": 762,
+      "grid_parts": 1020,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "2b19d518433ba882e3f832714f45af45bb1643dbce1409cc661b22ae7bafe43a"
+    },
+    {
+      "k": 255,
+      "polynomials": 256,
+      "distinct_negative_roots": 97664,
+      "precision_bits": 765,
+      "grid_parts": 1024,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "4cd275962579684bd4242799ee6ce23a2d87cfe9bcbc5ed4d87a91783ef82d61"
+    },
+    {
+      "k": 256,
+      "polynomials": 257,
+      "distinct_negative_roots": 98431,
+      "precision_bits": 768,
+      "grid_parts": 1028,
+      "undetermined_sample_signs": 0,
+      "sign_sha256": "c5e4b71f6f61c0f894946a91f11bd5e3fdee167f1f6d1466734f7871de35260f"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the preprint listed in preferred-citation."
+message: "Please cite the preprint and formalization using this version's DOI."
 type: dataset
 title: "A Computer-Assisted Proof of the Gessel–Lin–Zeng Conjecture"
 authors:
@@ -12,6 +12,9 @@ authors:
     alias: 丁铭
     orcid: "https://orcid.org/0009-0000-0977-0720"
 repository-code: "https://github.com/Tang1206cc/glz-conjecture-proof"
+version: "1.2.0"
+date-released: "2026-11-30"
+doi: "10.5281/zenodo.24660096"
 license: MIT
 keywords:
   - enumerative combinatorics
@@ -19,6 +22,7 @@ keywords:
   - real-rootedness
   - computer-assisted proof
   - interval arithmetic
+  - Lean 4
 preferred-citation:
   type: unpublished
   title: "A Computer-Assisted Proof of the Gessel–Lin–Zeng Conjecture"
@@ -33,7 +37,9 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0000-0977-0720"
   year: 2026
   month: 11
-  notes: "English preprint revised 28 November 2026."
+  version: "1.2.0"
+  doi: "10.5281/zenodo.24660096"
+  notes: "English preprint revised 29 November 2026, archived with the complete Lean formalization."
 references:
   - type: data
     title: "A Computer-Assisted Proof of the Gessel–Lin–Zeng Conjecture"

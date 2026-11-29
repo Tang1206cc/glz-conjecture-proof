@@ -1,0 +1,220 @@
+module
+
+public import GLZ.BetaIntegerChecked.Slab000
+public import GLZ.BetaIntegerChecked.Slab001
+public import GLZ.BetaIntegerChecked.Slab002
+public import GLZ.BetaIntegerChecked.Slab003
+public import GLZ.BetaIntegerChecked.Slab004
+public import GLZ.BetaIntegerChecked.Slab005
+public import GLZ.BetaIntegerChecked.Slab006
+public import GLZ.BetaIntegerChecked.Slab007
+public import GLZ.BetaIntegerChecked.Slab008
+public import GLZ.BetaIntegerChecked.Slab009
+public import GLZ.BetaIntegerChecked.Slab010
+public import GLZ.BetaIntegerChecked.Slab011
+public import GLZ.BetaIntegerChecked.Slab012
+public import GLZ.BetaIntegerChecked.Slab013
+public import GLZ.BetaIntegerChecked.Slab014
+public import GLZ.BetaIntegerChecked.Slab015
+public import GLZ.BetaIntegerChecked.Slab016
+public import GLZ.BetaIntegerChecked.Slab017
+public import GLZ.BetaIntegerChecked.Slab018
+public import GLZ.BetaIntegerChecked.Slab019
+public import GLZ.BetaIntegerChecked.Slab020
+public import GLZ.BetaIntegerChecked.Slab021
+public import GLZ.BetaIntegerChecked.Slab022
+public import GLZ.BetaIntegerChecked.Slab023
+public import GLZ.BetaIntegerChecked.Slab024
+public import GLZ.BetaIntegerChecked.Slab025
+public import GLZ.BetaIntegerChecked.Slab026
+public import GLZ.BetaIntegerChecked.Slab027
+public import GLZ.BetaIntegerChecked.Slab028
+public import GLZ.BetaIntegerChecked.Slab029
+public import GLZ.BetaIntegerChecked.Slab030
+public import GLZ.BetaIntegerChecked.Slab031
+public import GLZ.BetaIntegerChecked.Slab032
+public import GLZ.BetaIntegerChecked.Slab033
+public import GLZ.BetaIntegerChecked.Slab034
+public import GLZ.BetaIntegerChecked.Slab035
+public import GLZ.BetaIntegerChecked.Slab036
+public import GLZ.BetaIntegerChecked.Slab037
+public import GLZ.BetaIntegerChecked.Slab038
+public import GLZ.BetaIntegerChecked.Slab039
+public import GLZ.BetaIntegerChecked.Slab040
+public import GLZ.BetaIntegerChecked.Slab041
+public import GLZ.BetaIntegerChecked.Slab042
+public import GLZ.BetaIntegerChecked.Slab043
+public import GLZ.BetaIntegerChecked.Slab044
+public import GLZ.BetaIntegerChecked.Slab045
+public import GLZ.BetaIntegerChecked.Slab046
+public import GLZ.BetaIntegerChecked.Slab047
+public import GLZ.BetaIntegerChecked.Slab048
+public import GLZ.BetaIntegerChecked.Slab049
+public import GLZ.BetaIntegerChecked.Slab050
+public import GLZ.BetaIntegerChecked.Slab051
+public import GLZ.BetaIntegerChecked.Slab052
+public import GLZ.BetaIntegerChecked.Slab053
+public import GLZ.BetaIntegerChecked.Slab054
+public import GLZ.BetaIntegerChecked.Slab055
+public import GLZ.BetaIntegerChecked.Slab056
+public import GLZ.BetaIntegerChecked.Slab057
+public import GLZ.BetaIntegerChecked.Slab058
+public import GLZ.BetaIntegerChecked.Slab059
+public import GLZ.BetaIntegerChecked.Slab060
+public import GLZ.BetaIntegerChecked.Slab061
+public import GLZ.BetaIntegerChecked.Slab062
+public import GLZ.BetaIntegerChecked.Slab063
+public import GLZ.BetaIntegerChecked.Slab064
+public import GLZ.BetaIntegerChecked.Slab065
+public import GLZ.BetaIntegerChecked.Slab066
+public import GLZ.BetaIntegerChecked.Slab067
+public import GLZ.BetaIntegerChecked.Slab068
+public import GLZ.BetaIntegerChecked.Slab069
+public import GLZ.BetaIntegerChecked.Slab070
+public import GLZ.BetaIntegerChecked.Slab071
+public import GLZ.BetaIntegerChecked.Slab072
+public import GLZ.BetaIntegerChecked.Slab073
+public import GLZ.BetaIntegerChecked.Slab074
+public import GLZ.BetaIntegerChecked.Slab075
+public import GLZ.BetaIntegerChecked.Slab076
+public import GLZ.BetaIntegerChecked.Slab077
+public import GLZ.BetaIntegerChecked.Slab078
+public import GLZ.BetaIntegerChecked.Slab079
+public import GLZ.BetaIntegerChecked.Slab080
+public import GLZ.BetaIntegerChecked.Slab081
+public import GLZ.BetaIntegerChecked.Slab082
+public import GLZ.BetaIntegerChecked.Slab083
+public import GLZ.BetaIntegerChecked.Slab084
+public import GLZ.BetaIntegerChecked.Slab085
+public import GLZ.BetaIntegerChecked.Slab086
+public import GLZ.BetaIntegerChecked.Slab087
+public import GLZ.BetaIntegerChecked.Slab088
+public import GLZ.BetaIntegerChecked.Slab089
+public import GLZ.BetaIntegerChecked.Slab090
+public import GLZ.BetaIntegerChecked.Slab091
+public import GLZ.BetaIntegerChecked.Slab092
+public import GLZ.BetaIntegerChecked.Slab093
+public import GLZ.BetaIntegerChecked.Slab094
+public import GLZ.BetaIntegerChecked.Slab095
+public import GLZ.BetaIntegerChecked.Slab096
+public import GLZ.BetaIntegerChecked.Slab097
+public import GLZ.BetaIntegerChecked.Slab098
+public import GLZ.BetaIntegerChecked.Slab099
+import Mathlib.Tactic.FinCases
+
+@[expose] public section
+
+namespace GLZ.WaveNodes.BetaIntegerChecked
+
+theorem allSlabs (k : ℕ) (hk : k < 100) : BetaFixed.ReadySlabCertificate k := by
+  have h : ∀ j : Fin 100, BetaFixed.ReadySlabCertificate j.val := by
+    intro j
+    fin_cases j
+    · exact slab0
+    · exact slab1
+    · exact slab2
+    · exact slab3
+    · exact slab4
+    · exact slab5
+    · exact slab6
+    · exact slab7
+    · exact slab8
+    · exact slab9
+    · exact slab10
+    · exact slab11
+    · exact slab12
+    · exact slab13
+    · exact slab14
+    · exact slab15
+    · exact slab16
+    · exact slab17
+    · exact slab18
+    · exact slab19
+    · exact slab20
+    · exact slab21
+    · exact slab22
+    · exact slab23
+    · exact slab24
+    · exact slab25
+    · exact slab26
+    · exact slab27
+    · exact slab28
+    · exact slab29
+    · exact slab30
+    · exact slab31
+    · exact slab32
+    · exact slab33
+    · exact slab34
+    · exact slab35
+    · exact slab36
+    · exact slab37
+    · exact slab38
+    · exact slab39
+    · exact slab40
+    · exact slab41
+    · exact slab42
+    · exact slab43
+    · exact slab44
+    · exact slab45
+    · exact slab46
+    · exact slab47
+    · exact slab48
+    · exact slab49
+    · exact slab50
+    · exact slab51
+    · exact slab52
+    · exact slab53
+    · exact slab54
+    · exact slab55
+    · exact slab56
+    · exact slab57
+    · exact slab58
+    · exact slab59
+    · exact slab60
+    · exact slab61
+    · exact slab62
+    · exact slab63
+    · exact slab64
+    · exact slab65
+    · exact slab66
+    · exact slab67
+    · exact slab68
+    · exact slab69
+    · exact slab70
+    · exact slab71
+    · exact slab72
+    · exact slab73
+    · exact slab74
+    · exact slab75
+    · exact slab76
+    · exact slab77
+    · exact slab78
+    · exact slab79
+    · exact slab80
+    · exact slab81
+    · exact slab82
+    · exact slab83
+    · exact slab84
+    · exact slab85
+    · exact slab86
+    · exact slab87
+    · exact slab88
+    · exact slab89
+    · exact slab90
+    · exact slab91
+    · exact slab92
+    · exact slab93
+    · exact slab94
+    · exact slab95
+    · exact slab96
+    · exact slab97
+    · exact slab98
+    · exact slab99
+  exact h ⟨k,hk⟩
+
+theorem normalizedBetaErrorSlope_variation {g : ℝ} (hg : g ∈ Set.Icc (0:ℝ) (71/100)) :
+    MeasureTheory.IntegrableOn (fun t => |normalizedBetaErrorSlope g t|) (Set.Ioi 0) ∧
+      (∫ t in Set.Ioi (0:ℝ), |normalizedBetaErrorSlope g t|) ≤ 4 :=
+  BetaFixed.variation_of_ready_slabs allSlabs hg
+
+end GLZ.WaveNodes.BetaIntegerChecked

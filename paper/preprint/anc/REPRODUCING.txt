@@ -1,0 +1,69 @@
+Reproducing the verification in the GLZ preprint
+Ziyao Tang and Ming Ding
+
+All commands below run from the directory containing this file. Keep
+the companion Python and JSON files together. The names are portable
+ASCII aliases of the public v1.1.0 material. SOURCE-MAP.txt records the
+upstream paths and hashes. The Python module lookup changes preserve
+the same arithmetic, search grids and acceptance tests.
+
+Use Python 3 with assertions enabled. The recorded checks used Python
+3.14.6 on macOS. The commands with multiple workers require fork
+support (macOS or Linux). Omit --workers for the one-process default.
+
+    python3 -m venv .venv
+    . .venv/bin/activate
+    python -m pip install -r requirements.txt
+    python -c 'import sys, flint, mpmath; print(flint.__version__, mpmath.__version__); sys.exit(0 if __debug__ else "Enable assertions")'
+
+Check the definitions and the eleven archived summaries
+
+    python check_manuscript.py
+    python verify_diagonal_path_support.py
+
+The definition check independently enumerates 3,651 admissible words
+through order 3, counts 1,002 negative roots by rational Sturm
+chains, and compares 60 spectral substitutions. The archived reports
+provide historical totals for 416 orders. Summary validation checks
+their coverage and counts.
+
+Reproduce the finite range used in the main theorem
+
+    python verify_negative_axis.py --through 64 > rows1-64.json
+    python replay_finite_remainder.py --workers 4
+
+The integer stage verifies 2,144 polynomials and 135,136 negative roots.
+The additional Arb stage checks 38,055 polynomials with 10,511,165
+distinct negative roots. Together they cover 40,199 polynomials and
+10,646,301 negative roots. Section 5 of the manuscript states the
+mathematical acceptance criteria. The archived JSON files are
+convenient reference reports.
+
+Reproduce bounds used in the analytic proof
+
+    python verify_effective_airy_turn.py
+    python verify_effective_positive_saddle.py
+    python verify_negative_common_beta.py
+    python verify_negative_gamma_bounds.py
+    python verify_barnes_half_radius.py
+
+The positive-axis verifiers check the four turning probes and saddle
+inequalities. The negative-axis verifiers check the Beta variation,
+the reflected Gamma sector cells, and the Barnes projection bounds.
+
+Additional diagnostic checks
+
+    python verify_poisson_negative_brackets.py
+    python verify_barnes_residual.py --root-counts
+
+The expected sign-change counts are 485 and 5,995, respectively.
+These are individual spectral-line checks. The argument for every
+real spectral parameter is in the manuscript's proof appendices.
+
+For the larger archived extension, also run the original verifier
+
+    python verify_real_root_signs.py --first 65 --through 416 --adaptive --workers 4 --output rows65-416.json
+
+v1.1.0-verification.txt is the original transcript from the public
+English revision and uses the upstream paths. The MIT license covering
+the distributed code and data is in LICENSE.txt.

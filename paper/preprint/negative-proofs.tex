@@ -1,0 +1,1019 @@
+\section{Uniform estimates on the negative axis}\label{app:negative-proofs}
+
+In this appendix \(N\ge400\), \(c=a/(a-1)^2>0\), \(v=\sqrt a\),
+\(B=1+a\), \(M=N+1/2\), and \(\epsilon=(-1)^N\).
+The symbol \(\operatorname{Gamma}(m,\lambda)\) denotes the gamma law
+with shape \(m\) and rate \(\lambda\).
+The first probes are covered by Appendix~\ref{app:details}.
+We prove the remaining entries of the sign table in
+Section~\ref{sec:negative}. All arguments use the same phase from
+\eqref{clock}.
+
+\subsection{The negative-axis integrals}\label{en:G}
+
+Write \(g_b=2\sqrt{br}/(1+b)\) and
+\[
+ z_b=\frac{g_b}{1+\sqrt{1+g_b^2}},\qquad
+ t_g(u)=g(z_b-u)+\log(1-z_b^2)-\log(1-u^2)
+ \quad(g=g_b).
+\]
+The unique minimum of \(t_g\) on \((-1,1)\) is zero at \(z_b\).
+For \(K_b=e^2(b/(1+b))^{1+b}\) define
+\begin{align}
+ h_b &=\log(K_b r)+(1+b)\{g_b z_b+\log(1-z_b^2)\},\label{en:h-b}\\
+ {\cal M}_g(z)&=\int_{-1}^1 e^{-z t_g(u)}\frac{du}{\sqrt{1-u^2}},
+ \qquad
+ R(z)=\frac{\Gamma(1+z)}{\sqrt{2\pi z}(z/e)^z}.
+ \nonumber
+\end{align}
+In particular \(h=h_a\) agrees with \eqref{clock}. To verify this,
+differentiate \eqref{en:h-b} in \(r\), using the stationary equation
+\(g_b(1-z_b^2)=2z_b\), and use the limit \(h_b-\log(K_b r)\to0\)
+at \(r=0\). Its derivative after subtraction of \(\log r\) is
+\(2b/[(1+b)(1+\sqrt{1+4br/(1+b)^2})]\). The quantities \(g_a,g_{1/a}\)
+coincide. This gives the exact difference
+\begin{equation}\label{en:hdiff}
+ D=h_a-a h_{1/a}=B\log a-(a-1)(\log r+2).
+\end{equation}
+When \(a\ge1\), \(h_a\) is strictly increasing in \(a\) and \(r\).
+For the first assertion, \(-B\log(1+1/a)\) increases in \(a\),
+and the integrand in \eqref{clock} increases because \(a/B\)
+increases and \(a/B^2\) decreases. Also
+\begin{equation}\label{en:h-bounds}
+ \log(K_a r)\le h_a(r)\le\log r+1+r,\qquad
+ 0\le h_a(r)-\log(K_a r)\le r .
+\end{equation}
+Here \(1\le K_a\le e\), by the elementary bounds on \(\log(1+1/a)\).
+
+For the function \(B_b(s)\) in \eqref{twowaves}, the Euler
+integral for \({}_0F_1\) gives
+\[
+ {}_0F_1(1+(1+b)s;brs^2)
+ =\frac{\Gamma(1+(1+b)s)}{\sqrt\pi\,\Gamma(1/2+(1+b)s)}
+ \int_{-1}^1 e^{2\sqrt{br}\,s u}(1-u^2)^{(1+b)s-1/2}\,du .
+\]
+Using gamma duplication in this formula and collecting the
+exponential and square-root factors gives
+\begin{equation}\label{en:beta-exact}
+ B_b(s)=e^{h_b s}\frac{\sqrt b}{\pi\sqrt2}
+ {\cal M}_{g_b}((1+b)s)\frac{R(bs)}{R(s)}
+                         \frac{R((1+b)s)}{R(2(1+b)s)} .
+\end{equation}
+The functions in the brackets after \(e^{h_b s}\) in this formula are
+bounded for each fixed \(b,r>0\) on the closed right half-plane.
+This follows from the nonnegative \(t_g\) and the small and large
+argument limits of the gamma ratios.
+
+Let \(L_b(s)=\pi B_b(s)/\sin\pi s\). For sufficiently small \(r>0\)
+both \(h_b<0\), with \(b=a,1/a\). The partial fraction formula in
+Appendix~\ref{app:details} converges absolutely at such \(r\).
+Closing the upward line \(\Re s=1/2\) to the right gives
+\[
+ \sum_{\ell\ge1}(-1)^\ell\ell^N B_b(\ell)
+   =-\frac1{2\pi i}\int_{1/2-i\infty}^{1/2+i\infty}s^NL_b(s)\,ds .
+\]
+One can first send the horizontal sides to infinity at a fixed
+right-hand half-integer and then send the right side to infinity.
+The sine factor controls the imaginary direction, and \(h_b<0\)
+controls the positive real direction. For each positive \(r\) the
+vertical integral is analytic in a neighborhood of \(r\). In
+\eqref{en:beta-exact} the unbounded part \(-\log(1-u^2)\) of \(t_g\)
+is parameter independent. Thus in a small complex neighborhood
+\(\Im(h_b-(1+b)t_g(u))\) is uniformly inside \((-\pi,\pi)\), so the
+sine factor still gives exponential decay. Real-analytic continuation
+along \(r>0\) now identifies the combination of the two integrals
+with \(C_N\) in \eqref{twowaves}, where the series defines it initially.
+Moving the vertical line to the imaginary axis is legitimate because
+\(s^NL_b(s)=O(|s|^{N-1})\) at zero and the horizontal sides vanish.
+Conjugation of the lower part gives
+\begin{equation}\label{en:negative-vertical}
+ C_N=-\frac{v^N}{\pi}\,\Im\!\left\{\int_0^{i\infty}s^NL_a(s)\,ds
+     +\epsilon a^{-N}\int_0^{i\infty}s^NL_{1/a}(s)\,ds\right\}.
+\end{equation}
+In all ranges the outer factor relating \(C_N\) to \(P_{N,c}(-r)\)
+in \eqref{twowaves} has negative sign.
+
+We record the gamma estimates used below. Binet's integral for
+\(\log R(z)\) has kernel \(K(t)/t\), where
+\(K(t)=1/(e^t-1)-1/t+1/2\). On the positive axis \(K\) increases from
+zero to \(1/2\), and \(K(t)/t\) decreases from \(1/12\) to zero.
+The latter follows from the partial fraction expansion of the
+hyperbolic cotangent. Further, \(K''<0\) since
+\(\sinh^3 x>x^3\cosh x\) for \(x=t/2>0\). Indeed, the derivative
+of \(3\log(\sinh x/x)-\log\cosh x\), when multiplied by
+\(x\sinh x\cosh x\), is \(x(3+2\sinh^2x)-3\sinh x\cosh x\).
+Its derivative is \(4\sinh x(x\cosh x-\sinh x)>0\) and its
+value at zero is zero. Integration by parts, using
+\(K'(0)=1/12\), gives
+\begin{equation}\label{en:binet}
+ |\log R(z)|\le\frac1{6|z|},\qquad
+ |z(\log R)'(z)|\le\min\{1/2,1/(6|z|)\}
+ \quad(\Re z\ge0,\ z\ne0).
+\end{equation}
+For the second inequality the first integration gives
+\(-z(\log R)'(z)=\int_0^\infty e^{-zt}K'(t)\,dt\).
+The total mass is \(1/2\), and the total variation of \(K'\) is
+\(1/12\). The boundary follows by continuity.
+On the positive real axis \(R\) decreases to 1 and
+\(\log R(t)\le1/(12t)\).
+In the closed first quadrant,
+\[
+ -\tfrac12\arg z\le\Im\log R(z)\le0 .
+\]
+The lower bound uses \eqref{en:binet} on a circular arc. The
+upper bound follows from the imaginary part of
+\(2\int_0^\infty\arctan(t/z)/(e^{2\pi t}-1)\,dt\).
+We use the branches obtained from the positive real axis.
+See \cite[Sections 4.36 and 5.9]{dlmf} for the integral and
+partial fraction formulas.
+
+\subsection{The Fourier range}\label{en:N2}
+
+Assume \(\log(16N)\le H=-\log(K_a r)\le 9\sqrt N/4\).
+Set \(p=\log a\), \(H_b=-\log(K_b r)\),
+\(W_{b,k}=H_b+i\pi k\), and
+\[
+ D_b(s)=\frac{R(bs)}{R(s)R((1+b)s)},\qquad
+ F_b(s)={}_0F_1(1+(1+b)s;brs^2).
+\]
+Factoring the same gamma functions as in \eqref{twowaves} gives
+\(B_b(s)=e^{-H_b s}s^{-1/2}\sqrt{b/(2\pi(1+b))}\,D_b(s)F_b(s)\).
+For \(b\) between \(a^{-1}\) and \(a\), \(H_b\ge H>8\), since
+\(\partial_{\log b}\log K_b=1+b\log[b/(1+b)]\in(0,1)\).
+Poisson summation of the terms with \((-1)^\ell\) on the
+positive integers uses odd Fourier frequencies \(k\).
+At each frequency rotate the integral in \(s\) to
+\(-\arg W_{b,k}\). Its value after extracting the coefficient
+\(\sqrt{b/(2\pi(1+b))}\) is
+\[
+ \Gamma(M)W_{b,k}^{-M}A_k(b),\qquad
+ A_k(b)=\mathbb E[D_b(X/W_{b,k})F_b(X/W_{b,k})],
+ \quad X\sim\operatorname{Gamma}(M,1).
+\]
+For the deformation, in the right half-plane the hypergeometric
+series gives \(|F_b(s)|\le e^{r|s|}\). For fixed \(b\), \(D_b(s)\)
+is bounded by \eqref{en:binet} and its small-argument limit.
+The integrand has exponential decay on the swept sector and
+its small arc has vanishing integral. Poisson summation applies to
+the integrand on the positive half-line extended by zero, with two
+integrable derivatives. Near zero this follows from the factor
+\(s^{M-1}\) and the gamma expansions, and at infinity it follows
+from exponential decay (or Cauchy estimates in a fixed narrow
+sector about the positive axis). Pairing the odd frequencies by
+conjugation, the sign of \(C_N\) is the sign of
+\begin{equation}\label{en:poisson-projection}
+ \Re\sum_{\substack{k\ge1\\ k\ {\rm odd}}}
+ (H+i\pi k)^{-M}\{A_k(a)+\epsilon\rho_k A_k(1/a)\},\qquad
+ \rho_k=e^{-Mp}(W_{a,k}/W_{1/a,k})^M.
+\end{equation}
+The extra factor \(e^{-p/2}\) in \(e^{-Mp}\) is the ratio of the two
+square-root coefficients. All factors omitted in this formula
+are positive.
+
+On the positive axis, \(D_b(t)\le\max(1,b^{-1/2})\), by
+monotonicity of \(R\) and its logarithmic derivative bound.
+Simultaneous rotation of the three gamma factors gives
+\(|D_b(s)|\le e^{3\pi/4}\max(1,b^{-1/2})\). For \(b\ge1/2\) this
+is less than 15. If also \(|s|\ge1\), \eqref{en:binet} gives
+\(|D_b-1|\le0.85/|s|\) and \(|D_b|\le1.85\).
+For \(\tau=\log b\) and \(s=X/W_{b,k}\), keeping \(X\) fixed gives
+\[
+ \left|\frac{s'}s\right|\le H^{-1},\quad
+ |(\log D_b(s))'|\le1+\frac3{2H},\quad
+ |(F_b(s))'|\le(2+3/H)r|s|e^{r|s|}.
+\]
+For the last bound differentiate the hypergeometric series termwise.
+The logarithmic derivative of its \(j\)-th term has modulus at
+most \(j(2+3/H)\), by bounding each \(s\)-dependent denominator
+against \(|(1+b)s|\). Also \(|F_b-1|\le e^{r|s|}-1\).
+As \(r\le1/(16N)\) and \(H>8\), the gamma moment generating function
+gives
+\[
+ \mathbb E(e^{r|s|}-1)<0.009,\qquad
+ \mathbb E(r|s|e^{r|s|})<0.0081 .
+\]
+These use \((1-\omega)^{-M}-1\) and \(M\omega(1-\omega)^{-M-1}\)
+at \(\omega=r/|W_{b,k}|<1/(128N)\).
+Consequently \(|A_k(b)|<16\), \(|\partial_\tau A_k(b)|<19\) for
+\(b\ge1/2\), and \(|A_k(1/a)|<12\sqrt a\) for \(a>2\).
+The estimates also justify differentiation under the integral.
+
+For \(k=1\), \(|W_{b,1}|<2.35\sqrt N\) when \(a\le2\) and
+\(|\tau|\le p\), or when \(b=a>2\). Use \(H_b\le H+2\log 2\) in
+the former case. The gamma lower tail at \(X=|W_{b,1}|\) is less
+than \(0.35^M\), by exponential tilting. On that tail use the
+bound 15 for \(D_b\). On its complement use the bounds 1.85 and
+\(0.85/|s|\), together with
+\(\mathbb E |s|^{-1}=|W_{b,1}|/(M-1)\). This yields
+\begin{equation}\label{en:poisson-first-bound}
+ |A_1-1|<0.13,\qquad |\partial_\tau A_1|<2.4 .
+\end{equation}
+For example, the bound on the first quantity is
+\(0.85(2.35\sqrt N)/(M-1)+1.85(0.009)
+ +(16+15r e^r)0.35^M\).
+For the derivative one may use \(1.87(1+3/16)+0.016(2+3/8)\).
+
+If \(1<a\le2\), write \(\lambda=Mp\). With the continuous
+logarithm of \(\rho_k\),
+\(\Re(-\log\rho_k)\ge\lambda\) and
+\(|\log\rho_k|\le(1+2/H)\lambda\), by \(0\le H_{1/a}-H_a\le2p\).
+The identity \(1-e^{-z}=z\int_0^1 e^{-tz}\,dt\) shows that
+\[
+ |1-\rho_k|\le(1+2/H)(1-e^{-\lambda}).
+\]
+For odd \(N\), the first term's model \(1-\rho_1\) has real part
+at least \(1-e^{-\lambda}\). Its amplitude error is less than
+\(0.18(1-e^{-\lambda})\), by writing it as
+\((1-\rho_1)(A_1(a)-1)+\rho_1(A_1(a)-A_1(1/a))\) and using
+\(\lambda e^{-\lambda}\le1-e^{-\lambda}\).
+The same calculation with bounds 16 and 19 gives
+\(21(1-e^{-\lambda})\) as an upper bound for the higher amplitudes.
+For even \(N\), \(\Re(1+\rho_1)>0.63\). If \(\lambda\ge1\) this
+follows from \(|\rho_1|\le e^{-1}\), and if \(\lambda<1\) from
+\(|\Im\log\rho_1|\le2\lambda/H<1/4\). The amplitude error is less
+than 0.26 and the higher amplitudes are bounded by 32.
+For \(a>2\) the slow amplitudes multiplied by \(\rho_k\) are
+at most \(12\cdot 2^{-N}\), so the fast amplitude estimates suffice.
+
+The sum of the higher frequency weights after division by the first
+fast weight is less than \(0.00075\). For
+\(b(t)=[(H^2+\pi^2)/(H^2+\pi^2t^2)]^{M/2}\) it is at most
+\[
+ b(3)+\tfrac12\int_3^\infty b(t)\,dt
+ \le b(3)\left(1+\frac{H^2+9\pi^2}{12\pi^2(M/2-1)}\right).
+\]
+Use \(t^2-9\ge6(t-3)\), \(H^2\le81N/16\) and
+\(\log(1+x)\ge x/(1+x)\). The bracket is less than 1.10 and
+\(b(3)<e^{-7.4}\).
+Finally, at a probe \(M\arg(-h+i\pi)=j\pi\) the phase of
+\((H+i\pi)^{-M}\) differs from the sign \((-1)^j\) by at most
+\(M\pi r/(H-r)^2<0.004\), using \eqref{en:h-bounds}. The rotation
+changes the real model by at most \(0.004|1+\epsilon\rho_1|\).
+The first amplitude retains a strictly positive margin after
+these errors and the higher terms. Equation~\eqref{en:poisson-projection}
+gives sign \((-1)^j\) for \(C_N\), and the negative prefactor gives
+the second row of the sign table.
+
+\subsection{The common density on the closed right half-plane}\label{en:beta-real}
+
+Let \(g=g_a\) and \(z_0=z_a\). Under \(u=\sin\alpha\) the measure
+\(du/\sqrt{1-u^2}\) becomes \(d\alpha\). Set
+\(p(\alpha)=t_g(\sin\alpha)\). For \(0\le g\le1/\sqrt2\),
+\[
+ p'(\alpha)=2\tan\alpha-g\cos\alpha,\qquad
+ p''(\alpha)=2\sec^2\alpha+g\sin\alpha>0 .
+\]
+Its pushforward under \(p\) has decreasing density
+\(b_g(t)=1/p'(\alpha_+)-1/p'(\alpha_-)\), with
+\(b_g(t)\sim A_g t^{-1/2}\) at zero, \(A_g=\sqrt{2/p''(\arcsin z_0)}\).
+We prove
+\begin{equation}\label{en:density-tv}
+ \int_0^\infty |b_g'(t)+(A_g/2)t^{-3/2}|\,dt<4A_g .
+\end{equation}
+For the small end put \(w=u-z_0\), \(\eta=(1-z_0^2)^{-1}\),
+\(M_0=(g^2+2\eta)/2\), and \(b=g\eta/(2M_0)\le g/2\).
+With \(f(u)=e^{gu}(1-u^2)\) one obtains by differentiating \(f\)
+\[
+ Q(w)=\frac{1-f(z_0+w)/f(z_0)}{M_0 w^2}
+   =2\int_0^1 \xi e^{g w\xi}(1+b w\xi)\,d\xi .
+\]
+At \(|w|\le1/2\), \(|Q-1|\le(2/3)(g+b)e^{g/2}/2<0.507\).
+Hence \(p_0=w\sqrt{Q(w)}\) has a unique analytic inverse
+on \(|p_0|\le0.35\) by Rouch\'e's theorem. Set
+\(V(p_0)=(e^{gw(p_0)/2}-1)/(g/2)\), interpreted continuously at
+\(g=0\). There \(|V-p_0|<0.205\), using
+\(|w-p_0|\le0.507/[2(1+\sqrt{1-0.507})]\) and the quadratic exponential
+remainder. Series reversion gives
+\([p_0^3]V=g^2/36+5gb/36+5b^2/18\le g^2/6\).
+Let \(J(t)=\sqrt{t/(e^t-1)}\) and
+\(E(y)=\sum_{k\ge0}(2k+1)[p_0^{2k+1}]V(p_0)y^k\).
+The sum of the inverse Jacobians is
+\(\sqrt t\,b_g(t)/A_g=J(t)E((1-e^{-t})/M_0)\).
+This follows by differentiating the two inverse functions and
+using \(1-u^2=(1-z_0^2)e^{-gw-t}\).
+For \(0\le t\le1/256\), use \(J\le1\), \(|J'|\le1/2\), and
+\(|E'|<2\). The last bound uses the cubic coefficient and Cauchy's
+bound on the remaining coefficients on \(|p_0|=0.35\), with
+\[
+ \sum_{k\ge2}k(2k+1)x^{k-1}
+ =2(1+x)/(1-x)^3+(1-x)^{-2}-3,\qquad
+ x\le (1/256)/0.35^2 .
+\]
+Thus \(|(\sqrt t\,b_g/A_g)'|\le2.6\), giving normalized variation
+at most \(3(2.6)/16\) for \(0\le t\le1/256\).
+
+The certificate \nolinkurl{verify_negative_common_beta.py} encloses
+the variation by integrating interval bounds over closed cells of
+the rectangle \(0\le g\le1/\sqrt2,\ 1/256\le t\le2\).
+The endpoints of each branch \(u_\pm(g,t)\) are bracketed by
+strict rational sign tests at corners. The left root decreases
+in \(t\), the right root increases, and both increase in \(g\),
+as follows from \(\partial_g t_g(u)=z_0-u\).
+In each cell use
+\begin{align*}
+ b_g(t)&=\sum_\pm\frac{\sqrt{1-u_\pm^2}}
+                  {|2u_\pm-g(1-u_\pm^2)|},\\
+ -b_g'(t)&=\sum_\pm
+  \frac{[2+g u_\pm(1-u_\pm^2)]\sqrt{1-u_\pm^2}}
+       {|2u_\pm-g(1-u_\pm^2)|^3}.
+\end{align*}
+For \(t\ge2\), monotone decay bounds the rest by
+\(b_g(2)/A_g+1/\sqrt2\) in normalized units. The 160 closed
+\(g\)-intervals and the \(t\)-mesh (successive ratio about 1.01)
+give a combined bound less than 2.60 for these last two pieces.
+The interval signs and bounds use outward rounding. In particular
+\(3(2.6)/16+2.60<4\), establishing \eqref{en:density-tv}.
+Integration by parts on the difference from \(A_g t^{-1/2}\)
+now gives
+\begin{equation}\label{en:beta-error-right}
+ \left|\frac{{\cal M}_g(z)}{A_g\sqrt\pi z^{-1/2}}-1\right|
+ \le\frac4{\sqrt{\pi |z|}}
+ \quad(\Re z\ge0,\ z\ne0).
+\end{equation}
+The boundary is an Abel limit using the integrable derivative.
+
+\subsection[The left beta range]{The range \(-\log(16N)\le h\le0\)}\label{en:N3}
+
+Set \(W=-h+i\pi\), \(\rho=|W|\), \(\theta=\arg W\),
+\(s=t e^{i\theta}\), and
+\[
+ L(s)=\log R(as)-\log R(s),\quad
+ Z_k=(D-i(2k+1)\pi(a-1))s,\quad
+ \mu(t)=\frac{{\cal M}_g(Bs)}{A_g\sqrt\pi(Bs)^{-1/2}}\frac{R(Bs)}{R(2Bs)}.
+\]
+In this range \(r<1/2\) because \(h_1(1/2)>0\).
+Thus \(g<1/\sqrt2\), \(D>0\) by \(B\log a\ge2(a-1)\), and
+\(h_{1/a}<0\).
+Rotate the upper integrals in \eqref{en:negative-vertical} to
+\(\arg s=\theta\) using \eqref{en:beta-exact} and the sine kernel.
+On the rotated slow integral first scale the variable by \(a\).
+The two amplitudes then share the same beta transform and the
+last gamma ratio. The constants from the speed, the power with
+Jacobian, and the amplitude are \(a^{-N}\), \(a^{N+1}\), \(a^{-1}\),
+so they cancel. The residual gamma ratios are \(e^{\pm L}\).
+The geometric identity
+\(-1/(2i\sin\pi s)=e^{i\pi s}/(1-e^{2\pi i s})\) now yields
+\begin{equation}\label{en:common-projection}
+ C_N\ \text{has the sign of}\
+ \Re\left(e^{iM\theta}\int_0^\infty t^{M-1}e^{-\rho t}\mu(t)
+    \sum_{k\ge0}e^{2\pi i k s}
+        (e^{L(s)}+\epsilon e^{-L(s)-Z_k})\,dt\right).
+\end{equation}
+The rotations stay in the closed right quadrant where the beta
+integral is bounded and the exponential factors decay. At \(h=0\)
+use the imaginary ray. The small arcs vanish as in
+\eqref{en:negative-vertical}. The estimates below give an
+integrable bound for the expanded series.
+
+Let \(T=M/(2\rho)\) and write \(\beta_0=\Re Z_0\).
+Since \(\rho^2\le \log^2(16N)+\pi^2\le N/4\), on \(t\ge T\) one has
+\(t\ge20\), \(t\sin\theta\ge2\pi\).
+Equations~\eqref{en:binet} and \eqref{en:beta-error-right}
+give \(|\mu-1|<0.38\), \(|\arg\mu|<0.40\), \(|L|<0.009\).
+For example the last gamma ratio in \(\mu\) has logarithm bounded
+by \(1/(12Bt)\). Also \(\beta_0\ge(a-1)\pi^2 t/\rho\).
+For \(a\le2\) put \(E_0=D/(a-1)\) and \(H=-h\).
+One has \(E_0\ge H\) and
+\[ E_0-H \le (3\log2-2)+2-3\log(3/2)+1/2<1.37.\]
+This uses \eqref{en:hdiff}, \(\log K_a\le\log K_2\), \(r<1/2\),
+and \((B\log a)/(a-1)\le3\log2\). The last quotient increases
+by differentiation. Therefore
+\[
+ 0\le \frac{\Im Z_0}{\beta_0}
+   =\frac{\pi(E_0-H)}{H E_0+\pi^2}<0.44,\qquad
+ \frac{2|L|}{\beta_0}\le\frac{\rho}{3a\pi^2t^2}<0.001.
+\]
+For \(z=Z_0+2L\) this gives \(\Re z\ge0.999\beta_0\) and
+\(|\Im z|/\Re z<0.442\).
+For any \(x>0\), \(|\arg(1\pm e^{-x-iy})|\le\arctan(|y|/x)\),
+by bounding the imaginary part by \(e^{-x}|y|\) and the real part
+by \(1-e^{-x}\). The minus sign has modulus at least
+\(0.6\min(1,\beta_0)\), by the real lower bound. The plus sign has
+modulus at least \(0.6\), using \(x\ge1\) or
+\(|y|<0.442\) when \(x<1\). Consequently the leading real
+weight is greater than \(0.20D(t)\) where \(D(t)=\min(1,\beta_0)\)
+for \(a\le2\) and odd \(N\), and equals 1 in the definition of
+\(D(t)\) otherwise. For \(a\ge2\) the second exponential is
+smaller than \(e^{-19}\), which gives the same bound.
+
+For \(k\ge1\), \(\Re Z_k\ge\beta_0\) and
+\(|Z_k|\le(2k+1)|Z_0|\). In the small-\(a\) odd case use
+\(|1-e^{-z}|\le\min(2,|z|)\) for \(\Re z\ge0\).
+The higher weights together have modulus bounded by
+\(4D(t)\sum_{k\ge1}(2k+1)e^{-4\pi^2 k}<0.01D(t)\).
+On \(t\ge T\), \(D(t)\ge D_a\), where \(D_a=a-1\) for \(a\le2\)
+and odd \(N\), and \(D_a=1\) otherwise.
+
+For \(0<t<T\), \(|\mu|\le7(1+2t^{-1/2})\).
+This uses \(|R(Bs)/R(2Bs)|\le\sqrt2 e^{\pi/2}<7\)
+by radial comparison followed by rotation.
+Likewise \(|e^L|\le5\) and \(|e^{-L}|\le6\max(1,t^{-1/2})\),
+using the real bound \(R(t)\le e^{1/12}\max(1,t^{-1/2})\).
+For the odd case with \(a\le2\), split
+\(e^L-e^{-L-Z_k}=(e^L-e^{-L})+e^{-L}(1-e^{-Z_k})\).
+Since \(|L|\le(\log a)/2\), the result is bounded by
+\(\sqrt2(a-1)[1+t(\rho+2+(2k+1)\pi)]\).
+Summing with decay \(\lambda=2\pi t\sin\theta\), one may use
+\(\sum_{k\ge0}e^{-\lambda k}\le1+\lambda^{-1}\) and
+\(\sum_{k\ge0}(2k+1)e^{-\lambda k}\le1+\lambda^{-1}+2\lambda^{-2}\).
+Together with \(\rho\le M,\ T\le M,\ \lambda^{-1}\le\rho/t\),
+these give a common envelope \(1000M^3D_a(1+t^{-2})\) on
+\(0<t<T\). For the term linear in \(t\), separate \(t\le1\) and
+\(1<t<T\).
+After normalizing to \(\operatorname{Gamma}(M,\rho)\) the lower
+part has modulus at most \(5000M^3D_a(e^{1/2}/2)^M<0.01D_a\).
+This follows from \(1_{\rho t<M/2}\le e^{M/2-\rho t}\) and
+\(\rho^2/((M-1)(M-2))<1\). The upper part has mass greater than 0.99
+and real weight greater than \(0.19D_a\).
+At \(M\theta=j\pi\), \eqref{en:common-projection} proves the third
+row of the sign table.
+
+\subsection{The rotated density}\label{en:beta-complex}
+
+We now allow \(0\le g\le1\). Let \(f(u)=e^{gu}(1-u^2)\),
+\(F=f(z_0)\), and set \(t=-\log(f(u)/F)\). Then \(1\le F<1.26\),
+by monotonicity of the maximum in \(g\) and evaluation at \(g=1\).
+The density \(b_g(t)\) continues from positive \(t\) to
+\(t\ne0,\ |\arg t|\le\pi/4\). We will use
+\begin{equation}\label{en:beta-rotated-density}
+ |b_g(t)|\le140 A_g\max(1,|t|^{-1/2}).
+\end{equation}
+Here and below the square-root branches continue from the positive
+real density.
+
+For the local inverse, write
+\(\gamma=(1-z_0)/(1+z_0)=\sqrt{1+g^2}-g\),
+\(A=(1+\gamma^2)/2\), and \(u=z_0+(1-z_0)y\). Then
+\[
+ t=-(1-\gamma)y-\log(1-y)-\log(1+\gamma y),\qquad
+ \frac{t}{y^2}=\int_0^1 v
+   \left(\frac1{1-vy}+\frac{\gamma^2}{1+v\gamma y}\right)dv .
+\]
+On \(|y|\le\rho_0<1\) the real part of \(t/y^2\) is at least
+\(2A(\rho_0-\log(1+\rho_0))/\rho_0^2\), by
+\(\Re(1-w)^{-1}\ge(1+|w|)^{-1}\).
+Taking \(\rho_0=3/4\), Rouch\'e's theorem gives the inverse \(y(w)\)
+of \(w=y\sqrt{t/(Ay^2)}\) for \(|w|\le0.6\). Differentiating
+\(t\) shows
+\[
+ |y'(w)|\le(1+\rho_0)|w/y|
+ \le(1+\rho_0)\sqrt{2[-\rho_0-\log(1-\rho_0)]/\rho_0^2}<2.65 .
+\]
+Also \(|(1-y)(1+\gamma y)|^{1/2}\ge1/4\) there.
+The inverse Jacobians give \(A_g=\sqrt{\gamma/A}\) and
+\[
+ D_0(t):=\frac{\sqrt t\,b_g(t)}{A_g}
+ =\frac12\sum_{\pm}
+ \frac{y'(\pm w)}
+      {\sqrt{(1-y(\pm w))(1+\gamma y(\pm w))}},\qquad w^2=t/A .
+\]
+This is analytic on \(|t|\le0.21\) with \(|D_0|<11\), since
+\(0.36 A>0.21\). To bound the first coefficient, put
+\(w^2=y^2(1+b_1 y+b_2 y^2+\cdots)\). The two coefficients are
+\(b_1=2(1-\gamma^3)/(3(1+\gamma^2))\) and
+\(b_2=(1+\gamma^4)/(2(1+\gamma^2))\).
+The inverse has coefficients \(1,-b_1/2,5b_1^2/8-b_2/2\)
+in degrees 1, 2, 3. Substitution gives \(C=[w^2]D_0\) with
+\[
+ 24(1+\gamma^2)^2C
+ =-\gamma^6+6\gamma^5-3\gamma^4-28\gamma^3-3\gamma^2+6\gamma-1 .
+\]
+To see \(C\ge-1/4\) factor the resulting numerator as
+\((1-\gamma)(\gamma^5-5\gamma^4-8\gamma^3+20\gamma^2+11\gamma+5)\).
+The two negative terms in the parentheses sum to at least
+\(-13\gamma^2\). For \(C\le1/4\) combine the fourth and fifth
+powers as \(9\gamma^4-6\gamma^5\ge0\), and the low-order
+terms as \(15\gamma^2-6\gamma+7>0\).
+Therefore \(|[t]D_0|\le1/2\), and the Cauchy estimate on radius
+0.21 gives
+\begin{equation}\label{en:beta-local-complex}
+ |D_0(t)-1|\le0.5|t|+585|t|^2 \qquad(|t|\le0.12).
+\end{equation}
+
+To continue the inverse, exclude \(f(u)=F e^{-t}\) on \(|u|=2\).
+There \(|f|\ge3e^{-2}\), which excludes \(\Re t\ge1.5\).
+Otherwise \(|\Im t|<1.5\) in the sector under consideration.
+If \(|f(u)|\le F\) then \(\Re u<-1\), since for
+\(-1\le\Re u<0\) the modulus is at least \(e^{-1}\sqrt{21}\)
+and for \(\Re u\ge0\) at least 3. Write \(x=-\Re u\), \(y=\Im u\ge0\)
+using conjugation. If \(1<x\le\sqrt{5/2}\), then \(gx\ge\log(3/1.26)\)
+and the unwrapped phase of \(f\) is bounded below by
+\(\arctan(2\sqrt3/3)+\log(3/1.26)\sqrt{3/5}>1.5\) and above by
+\(\pi/2+\sqrt3\).
+If \(x\ge\sqrt{5/2}\), that phase is in
+\([\pi/2,\pi+\sqrt{3/2}]\). After taking principal phases both
+intervals exclude \((-1.5,1.5)\). This rules out a crossing.
+The other critical point of \(f\),
+\(z_1=-(1+\sqrt{1+g^2})/g\), lies outside the disk, and the
+critical value \(F\) is excluded by \(\Re t>0\).
+Rouch\'e's theorem for \(\Re t\ge1.5\) counts two simple roots in
+the disk, and the count stays constant. The simply connected
+sector thus continues the two local inverses. For \(g=0\) use
+\(u^2=1-e^{-t}\). The branches \(1-u^2\) never vanish.
+
+On the disk \(|f''|\le 15e^2<111\) and
+\(|g(u-z_1)|>\sqrt2-1\), with the latter interpreted as 2
+at \(g=0\). Also \(|1-e^{-t}|\ge\frac12\min(1,|t|)\), by
+\(\Re t\ge|t|/\sqrt2\). Taylor's formula at \(z_0\) gives
+\(|u-z_0|\ge111^{-1/2}\sqrt{\min(1,|t|)}\).
+Each density term has modulus
+\(\sqrt{|1-u^2|}/(|u-z_0||g(u-z_1)|)\).
+Adding them and using \(A_g>0.84\) proves
+\eqref{en:beta-rotated-density}.
+
+Rotate the density integral to \(\arg t=-\pi/4\) for \(\Im z>0\),
+using \eqref{en:beta-rotated-density} on the arcs. The integral
+extends to \(\arg z<3\pi/4\) in the upper half-plane.
+For \(\pi/4\le\arg z\le1.88\) its rate projection
+\(u_0=\cos(\arg z-\pi/4)>0.45\).
+After subtracting the leading density \(A_g t^{-1/2}\),
+\eqref{en:beta-local-complex} and \eqref{en:beta-rotated-density}
+bound the relative error by
+\[
+ \frac{0.25}{u_0^{3/2}|z|}
+ +\frac{585(3/4)}{u_0^{5/2}|z|^2}
+ +\frac{141 e^{-0.12u_0|z|}}{\sqrt\pi\,u_0\sqrt{0.12|z|}} .
+\]
+Use the small disk up to 0.12 and the linear exponential
+tail on the rest. The sum is less than 0.31 when \(|z|\ge120\).
+The absolute normalized transform is at most
+\(140(u_0^{-1/2}+|z|^{-1/2}/(\sqrt\pi u_0))\), hence at most
+\(210+176|z|^{-1/2}\) throughout that angular range.
+
+\subsection[The right beta range]{The range \(0\le h\le1\)}\label{en:N4}
+
+Use the definitions in \eqref{en:common-projection}. Now
+\(1/4<r<1\) by \eqref{en:h-bounds}, \(h_1(1)>1\), and the
+monotonicities of \(h_a\). Thus \(g\le1\) and
+\(\pi/2\le\theta<1.88\). In \eqref{en:negative-vertical} rotate
+the fast branch to \(\theta\). If \(a\le2\), rotate the slow
+branch there as well and rescale by \(a\). If \(a>2\), keep
+the slow branch on the imaginary axis.
+The rotated density just proved gives a bounded continuation
+of \eqref{en:beta-exact} after removal of the \(e^{h_b s}\) factor,
+for fixed \(b,r\) on the swept sector. The fast exponential
+\(\exp((h+i\pi)s)\) decays throughout the sector. For \(a\le2\)
+the calculation below gives \(\Re Z_0>0\) on the entire sector,
+so the slow exponential decays as well. At zero the original
+sine integrals remain \(O(|s|^{N-1})\) by their analytic or
+sector bounds. This proves \eqref{en:common-projection} for
+\(a\le2\), or its fast part plus the separate imaginary-axis
+slow integral for \(a>2\).
+
+In \(|\arg z|\le2\) we have
+\begin{equation}\label{en:wide-stirling}
+ |z(\log R)'(z)|<\min(3,1/(1.8|z|)).
+\end{equation}
+The digamma remainder after the term \(-1/(2z)\) is bounded
+by \(\sec^3(\arg z/2)/(12|z|^2)<1/(1.8|z|^2)\).
+For \(|z|\le1/2\), use
+\(\psi(1+z)=-\gamma_{\rm E}+\sum_{j\ge1}z/[j(j+z)]\)
+and \(\Re z\ge-0.21\). This gives \(|z\psi(1+z)|<0.82\),
+and adding \(1/2+|z\log z|\le1/2+e^{-1}+1\) gives the bound 3.
+See \cite[Sections 5.7 and 5.11]{dlmf}.
+Here \(T=M/(2\rho)>60\). For \(t\ge T\) we have \(Bt>120\),
+\(|L|<(1-1/a)/(1.8t)<0.01\) and
+\(|\log(R(Bs)/R(2Bs))|\le1/(3.6Bt)\).
+The rotated density therefore gives \(|\mu-1|<0.32\) and
+\(|\arg\mu|<0.33\).
+When \(a\le2\), \eqref{en:hdiff} gives
+\(0<E_0=D/(a-1)<\log4+3\log2-2<1.47\). Hence
+\[
+ \beta_0=\frac{(a-1)t(\pi^2-hE_0)}{\rho}>2.27(a-1)t,\qquad
+ \frac{\Im Z_0}{\Re Z_0}=\frac{\pi(E_0+h)}{\pi^2-hE_0}<0.925 .
+\]
+The same positivity holds on \(\pi/2\le\arg s\le\theta\).
+For \(t\ge T\), \(2|L|/\beta_0<0.001\), so \(Z_0+2L\) has
+real part at least \(0.999\beta_0\) and absolute tangent less
+than 0.928. The estimates for \(1\pm e^{-z}\) in
+Section~\ref{en:N3} then give a modulus at least
+\(0.6D(t)\) and total phase less than
+\(0.33+0.01+\arctan(0.928)<1.09\) after multiplication by \(\mu e^L\).
+The real part exceeds \(0.15D(t)\).
+If \(a>2\), use just \(\mu e^L\), with \(D(t)=1\), and the same
+lower bound follows. Higher terms have combined modulus bounded
+by \(4D(t)\sum_{k\ge1}(2k+1)e^{-2\pi k t\sin\theta}<0.01D(t)\).
+This uses \(\sin\theta>0.91\), \(t\ge T\), and the same
+bounds on \(Z_k\) and \(1-e^{-z}\) as before.
+
+For any \(t>0\), the absolute rotated transform bound and
+\eqref{en:wide-stirling} give \(|\mu|\le1720(1+t^{-1/2})\).
+This also applies on the imaginary axis. For \(a\le2\),
+\(|L|\le3\log a\) and \(\Re Z_k\ge0\) bound the \(k\)-th
+combined amplitude by
+\[
+ D_a[48+8t(2+(2k+1)\pi)] .
+\]
+For the odd case split the difference as in Section~\ref{en:N3}.
+For the even case use \(|e^{\pm L}|\le8\).
+When \(a>2\) the fast branch satisfies \(|e^L|\le e^{6\theta}
+<8\cdot10^4\) by comparison on the positive real axis and circular
+rotation. Summation with \((2\pi t\sin\theta)^{-1}\le1/t\) gives
+the envelope \(10^9 M D_a(1+t^{-2})\) on \(0<t<T\).
+The normalized contribution there is less than
+\(5\cdot10^9 M D_a (e^{1/2}/2)^M<0.01D_a\) by the same
+exponential tilt used for \eqref{en:common-projection}.
+
+For \(a>2\), on \(s=it\) the rescaled slow branch's real
+exponential has modulus 1. Its factor
+\(|R(s)/R(as)|\le6(1+t^{-1/2})\) and the geometric series
+is bounded by \(1+(2\pi at)^{-1}\).
+Combining them with \(|\mu|\) gives a weight at most
+\(60000(1+t^{-2})\). Relative to the fast rate \(\rho\) the
+slow integral of rate \(\pi a\) is bounded by
+\[
+ 60000\left(\frac{\rho}{\pi a}\right)^M
+ \left(1+\frac{(\pi a)^2}{(M-1)(M-2)}\right)<0.01 ,
+\]
+using \(a\ge2\), \(\rho/\pi<1.05\), and \(M\ge400.5\).
+Since \(D(t)\ge D_a\) for \(t\ge T\), whose gamma mass is
+greater than 0.99, the real projection remains positive.
+At the specified phase the fourth row of the sign table follows.
+
+\subsection[The exterior negative range]{The range \(h\ge1,\ r\ge a/2\)}\label{en:N5}
+
+We use the exterior formula \eqref{en:outer-negative}.
+Here \(0<\kappa\le\sqrt2\), \(n=N+1\), \(d=\lfloor N/2\rfloor\),
+\(\theta=-\arg Z\) and \(\psi=-\arg\Delta\). Let \(R_-=R_0-L\).
+For \(0<\kappa\le1\), the explicit formulas in
+Section~\ref{en:exterior-negative} give
+\begin{equation}\label{en:negative-exterior-smallkappa}
+ 0.75+0.5\eta-0.25\eta^2\le R_-\le2,\quad
+ |Z|<3.73,\quad
+ \tan\theta\le\frac{\pi\eta}{0.75+0.5\eta-0.25\eta^2}\le\pi .
+\end{equation}
+Indeed \(0<L\le\kappa(1-\log\kappa)(1-\eta)\) and
+\(R_0\ge2-y_0^2\). For \(1\le\kappa\le\sqrt2\), interval
+bounds on the elementary formulas give \(R_0-L>0,\ R_0+L>0\).
+They also give
+\begin{equation}\label{en:gamma-sector}
+ \max(\theta,\psi-\theta)+\tfrac12\min(\theta,-\log\eta)<1.53 .
+\end{equation}
+The interval calculation uses \(200\) closed boxes per side
+in \((\kappa,\eta)\). Set
+\(D_1(\eta)=1+\eta\log\eta/(1-\eta)\), a decreasing function
+with continuous endpoint values \(1,0\). In the boxes use
+\(\psi=\pi/2-\arctan(2(D_1-\log\kappa)/\pi)\),
+and at \(\eta=0\) bound the last term by \(\theta/2\).
+The certificate \texttt{verify\_negative\_gamma\_bounds.py}
+tests the two sector terms separately with outward rounding.
+Thus the positivity needed to continue \eqref{en:outer-negative}
+holds all the way from sufficiently small \(\kappa\) to the
+present range.
+
+We record a sector bound for \(H_R(z)=-z(\log R)'(z)\).
+For \(z\) in the first quadrant,
+\(-\arg z\le\arg H_R(z)\le0\).
+For the upper bound use the integral with kernel \(K'\) in
+\eqref{en:binet}. Its imaginary part is nonpositive by pairing
+adjacent sine half-waves of the decreasing
+\(e^{-\Re z\,t}K'(t)\).
+On the imaginary axis, reflection gives
+\(|R(iy)|^2=(1-e^{-2\pi y})^{-1}\) and
+\(\Re H_R(iy)=\pi y/(e^{2\pi y}-1)>0\).
+On the real axis \(H_R>0\).
+The harmonic minimum principle in expanding right half-disks,
+using \(H_R(z)=O(1/|z|)\) there and \(H_R(0)=1/2\) by continuity,
+gives positive real part in the right half-plane.
+Apply the minimum principle again to
+\(\arg H_R(e^\zeta)+\Im\zeta\) on \(0<\Im\zeta<\pi/2\).
+It has nonnegative horizontal boundary values and is bounded.
+One can add the positive barrier
+\(\varepsilon\cosh(\Re\zeta)\cos(\Im\zeta-\pi/4)\),
+send the vertical sides to infinity, and then let
+\(\varepsilon\downarrow0\). This proves the lower bound.
+
+Let \(G(z)=\log w(z)\), with \(w\) from
+Section~\ref{en:exterior-negative}. It is the integral of \(H_R\)
+over positive log-scales from \(\eta\) to 1. Thus
+\(-\theta\le\arg G(z)\le0\) for \(\arg z=\theta\), and \(G\)
+maps the right half-plane to itself. The Schwarz lemma after
+Cayley transforms gives \(|G'(z)|\le\Re G(z)/\Re z\).
+From the bounds following \eqref{en:binet} we also have
+\[
+ -\tfrac12\min(\theta,-\log\eta)\le\arg w(z)\le0,\qquad
+ |zG'(z)|\le1.
+\]
+Rotate the two radial integrals to \(z=e^{i\theta}q\).
+On this ray their combined factor is
+\[
+ B_1(q)=w(z)[1+(-1)^e e^{-X(q)}],\qquad
+ X(q)=d\Delta z+2G(z).
+\]
+We have \(\Re X>0\) and
+\(|\arg X|\le\alpha=\max(\theta,\psi-\theta)\).
+For \(\kappa\le1\), \(\alpha\le1.385\) and the left hand side
+of \eqref{en:gamma-sector} is less than 1.45.
+To verify the latter two constants use
+\(\tan\psi=\pi/[2(D_1(\eta)-\log\kappa)]\).
+If \(\kappa\le1/2\) then \(\psi<1.16\).
+If \(\kappa\ge1/2\) and \(\eta\le1/2\), use
+\(D_1(\eta)\ge1-\log2\) to get \(\psi<1.38\).
+If \(\kappa,\eta\ge1/2\), use \(\theta\ge\arctan(\pi/8)\)
+to obtain \(\psi-\theta/2<1.385\).
+For \(\theta+\min(\theta,-\log\eta)/2\), apply
+\eqref{en:negative-exterior-smallkappa} on intervals cut at
+\(0,0.35,0.4,0.45,0.5,0.6,0.7,0.85,1\).
+Use the right endpoint for the bound on \(\theta\) and the
+left endpoint for \(-\log\eta\).
+For \(1\le\kappa\le\sqrt2\), use \eqref{en:gamma-sector}.
+In each case the projected real part of \(\Delta z\)
+is positive. The swept sectors have strict exponential
+decay for both radial integrals, and the small arcs vanish.
+
+As in Section~\ref{en:N3},
+\(|\arg(1\pm e^{-X})|\le|\arg X|\).
+Using the Schwarz derivative bound for \(G\) and
+\(x/(e^x-1)\le1\) for \(x=\Re X>0\), one obtains
+\[
+ |q(\log B_1)'(q)|\le1+\max(\sec\theta,\sec\alpha).
+\]
+Indeed \(|qX'(q)|\le\max(\sec\theta,\sec\alpha)\Re X\)
+term by term. Thus \(|\arg B_1|<\gamma_1\) and
+\(|q(\log B_1)'|<p_1\), with
+\((\gamma_1,p_1)=(1.45,7)\) for \(\kappa\le1\)
+and \((1.53,27)\) for \(1\le\kappa\le\sqrt2\).
+
+Next deform the \(u\) integral to the two branches
+\(s(u)=Zt,\ t>0\), with \(u=x+iy\).
+The right branch has \(x>u_0,\ -\pi/2<y<0\), and the left branch
+has \(x<u_0,\ 0<y<\pi\). To show this, write
+\(D_y=\Im s+\tan\theta\,\Re s\) at fixed \(x\).
+For \(x>u_0\), on the right start at \(y=0\) where \(D_y>0\)
+and decrease \(y\) until the first point with \(\Re s=0\).
+At that point \(\sinh x\cos y>y_0\), since
+\((y_0 x+R_0/2)\tanh x\) strictly increases from \(y_0\) at \(u_0\).
+Thus \(D_y<0\) there, and as \(-y\) increases before that point
+\(D_y\) strictly decreases.
+For \(x<u_0\), \(D_y\) strictly decreases for \(0<y<\pi/2\).
+If \(\kappa\le1\) it is negative at \(\pi/2\). For \(x=-w<0\)
+this follows by setting \(U=y_0\tan\theta\le\pi\).
+Then \(D_{\pi/2}=2(Uw-\sinh w)-\pi y_0-R_0\tan\theta<0\).
+For \(U\le1\) the first difference is nonpositive. For
+\(1<U\le\pi\) its doubled maximum is less than \(2U\), by
+\(\operatorname{arcosh} U-\sqrt{1-U^{-2}}<1\).
+The other two terms have sum at least \(2\sqrt{\pi U R_0}\ge2U\).
+For \(0\le x<u_0\) negativity at \(\pi/2\) follows directly.
+If \(1\le\kappa\le\sqrt2\), then \(R_0\ge0\) and \(y_0\le\sqrt2\).
+At \(y=\pi\) both \(\Re s\) and \(\Im s\) are negative
+by \(\cosh x>(3/2)|x|\). For \(x\ge0\), \(D_y'<0\)
+also above \(\pi/2\). For \(x<0\), \(D_y''>0\) on
+\([\pi/2,\pi]\), so \(D_y\) still has just one zero.
+Throughout the crossing on the left, \(\Im s<0\) and
+hence \(\Re s>0\).
+
+On the vertical segments joining the real line to these
+branches, \(\Re s\ge0\) and \(\Im s\le0\).
+The left branch has \(y\le\pi/2+o(1)\) at negative infinity,
+since \(\cos y\ge(R_0+2y_0x)/(2\cosh x)\).
+The projected real part of \(s\) on the end segments grows
+at least as a positive constant times \(e^{|x|}\), by the
+sum of the cosine and signed sine contributions from
+\(2\cosh(x+iy)\). Thus their integrals vanish.
+The strip has no other critical point of \(s\), since the
+other solutions of \(\sinh u=y_0\) have \(|\Im u|\ge\pi\).
+The branches run along \(Zt\) from zero to infinity, and the
+deformation and exchange with the exponentially damped radial
+integral are justified by these bounds.
+
+Put \(A_0'=\cosh u_0\), \(b_0=\tanh u_0\), and
+\(\Lambda=n A_0'/|Z|\), \(t_0=\Lambda/(4n)\).
+In \(z=u-u_0\) the local action is
+\[
+ s(u)=A_0' z^2 F(z),\qquad
+ F(z)=\frac{2(\cosh z-1)+2b_0(\sinh z-z)}{z^2}.
+\]
+For \(\kappa\le1\), \(b_0\le1/\sqrt2\) and \(|F-1|<0.34\)
+on \(|z|\le1\). For the larger range
+\(b_0\le\sqrt{2/3}\) and \(|F-1|<0.38\).
+These use the sums \(0.087+0.351b_0\) of the Taylor series bounds.
+Rouch\'e's theorem gives the inverse of \(\xi=z\sqrt{F(z)}\)
+on \(|\xi|\le0.8\) and \(|\xi|\le0.78\), respectively, with
+\(|z-\xi|<0.19\) and \(0.214\).
+The cubic coefficient of the inverse is \(5b_0^2/72-1/24\)
+with modulus at most \(1/24\).
+The even part of the derivative therefore differs from 1 by
+at most \(0.125|\xi|^2+C_4|\xi|^4\) on \(|\xi|\le1/2\),
+with \(C_4=6.2,9\) respectively. The higher coefficients
+follow by Cauchy's estimate using the stated radii and
+\(\sum_{k\ge2}(2k+1)x^{2k}=x^4(5-3x^2)/(1-x^2)^2\).
+Hence on \(t\le t_0\) the combined Jacobian is
+\(e^{-i\theta/2}\sqrt{|Z|/A_0'}\,t^{-1/2}\)
+times \(1+\varepsilon(t)\), with
+\(|\varepsilon(t)|\le0.125 nt/\Lambda+C_4(nt/\Lambda)^2\).
+
+For \(t\ge t_0\) both branches have \(|u-u_0|\ge0.4\), by
+the same bound on \(F\). Use
+\[
+ |s'|=4|\sinh((u-u_0)/2)\cosh((u+u_0)/2)|.
+\]
+The first factor is at least \(|u-u_0|/\pi\) in the strip.
+The second is at least \(1/\sqrt2\) in the smaller range,
+and greater than 0.169 in the larger range by
+\(\cos y\ge-2\sqrt2/3\) on the left branch.
+The latter cosine bound follows from \(\Re s\ge0\) and
+\(|x|/\cosh x<2/3\).
+The sum of the Jacobian moduli is therefore bounded by
+\(C_{\rm tail}|Z|\), with \(C_{\rm tail}=6,24\), respectively.
+Also \(A_0'\le\sqrt2,\sqrt3\), respectively.
+In the larger range \(|Z|<5.1\) follows by
+\(\Re Z\le2+\sqrt2\log\sqrt2\) and \(|\Im Z|\le\pi\sqrt2\).
+By \eqref{en:negative-exterior-smallkappa} and these bounds we
+can use \(\Lambda\ge17,78\) in the two ranges.
+
+To bound the integral let \(q_0=n/(d|Z|)\),
+\(U\sim\operatorname{Gamma}(n,n)\), and
+\(A(t)=\mathbb E[B_1(q_0 U/(1+t))]\), \(A_0=\mathbb E|B_1(q_0U)|\).
+The radial logarithmic derivative bound gives
+\[
+ |A(t)|\le A_0(1+t)^{p_1},\qquad
+ \Re A(t)\ge \cos(\gamma_1) A_0(1+t)^{-p_1}.
+\]
+Extract the phase \(e^{i(n-1/2)\theta}\) and the normalization
+\(A_0\sqrt{|Z|/A_0'}\,\mathrm B(1/2,n-1/2)\), where \(\mathrm B\)
+is the beta function. The truncated local main projection is
+at least
+\[
+ \cos(\gamma_1)
+ \left(1-\frac{p_1}{2(n-3/2)}-
+ \frac{2n(1+t_0)^{-n+1}}{\sqrt{\pi\Lambda}(n-1)}\right).
+\]
+This uses \((1+t)^{-p_1}\ge1-p_1t\) and integration of
+\((1+t)^{-n}\) on the tail. The Jacobian error is bounded by
+\[
+ \sqrt{\frac n{n-p_1-1}}
+ \left(\frac{0.125n}{2\Lambda(n-p_1-3/2)}
+ +\frac{3C_4n^2}{4\Lambda^2(n-p_1-3/2)(n-p_1-5/2)}\right).
+\]
+The beta ratio bound follows from Jensen and Cauchy--Schwarz
+on negative half moments of gamma variables. The last tail
+is at most
+\[
+ \frac{C_{\rm tail} A_0'}{\sqrt{\pi\Lambda}}\,
+ \frac n{n-p_1-1}(1+t_0)^{-n+p_1+1}.
+\]
+Substitution at \(n=401\) and the lower thresholds for
+\(\Lambda\) proves strictly positive projection in both
+ranges. For the smaller range the main term is \(>0.10\),
+the local error \(<0.029\), and the tail \(<0.039\).
+For the larger range their bounds are \(>0.038\), \(<0.003\),
+and \(<10^{-5}\). These follow by monotonicity of the displayed
+bounds, including that \((n-j)\log(1+\Lambda/(4n))\) increases
+in \(n>j\) and in \(\Lambda\). The numerical inequalities
+are also checked by \texttt{verify\_negative\_gamma\_bounds.py}.
+At an integer phase of \eqref{clock},
+\(e^{i(n-1/2)\theta}=i(-1)^{N+j}\), since
+\(\arg(-h+i\pi)=\pi-\theta\). The sign in
+\eqref{en:outer-negative} proves the fifth row.
+
+\subsection[The Barnes range]{The range \(h\ge1,\ r\le a/2\)}\label{en:N6}
+
+We use the exact separation \eqref{barnes-split}.
+Here are the contour and error details.
+In \eqref{en:negative-vertical} replace the fast integral by
+the conjugate integral under \(s=-w\) and the slow one by
+\(s=aw\). Then
+\[
+ \frac{\pi C_N}{\epsilon v^N}
+ =-\Im\int_0^{i\infty}w^N[L_a(-w)+aL_{1/a}(aw)]\,dw .
+\]
+For \(w\) in the first quadrant, the continuation to \(-w\)
+takes \(\log(-w)=\log w-i\pi\).
+Put \(Y=\sqrt{ar}\) and
+\(D_2(w)=(ar)^{(a-1)w/2}w^{(a-1)w}\Gamma(w)\Gamma(1-aw)\).
+The hypergeometric series for \(I_\nu\) and gamma reflection
+give \(L_a(-w)=-e^{2\pi iw}D_2(w)I_{-Bw}(2Yw)\) and
+\(aL_{1/a}(aw)=D_2(w)I_{Bw}(2Yw)\).
+Thus \(L_a(-w)+ae^{2\pi iw}L_{1/a}(aw)\) equals
+\[
+ -2aw(ar)^{(a-1)w/2}w^{(a-1)w}
+ \frac{\Gamma(w)}{\Gamma(1+aw)} e^{i\pi w}\Xi(w) K_{Bw}(2Yw),
+ \qquad
+ \Xi(w)=\frac{1-e^{2\pi iBw}}{1-e^{2\pi iaw}} .
+\]
+This uses \(I_{-\nu}-I_\nu=(2/\pi)\sin(\pi\nu)K_\nu\)
+and the gamma reflection formula.
+For \(\Re w>0\), use the integral for \(2K_{Bw}(2Yw)\)
+over real \(u\) with exponential parameter \(2Y\cosh u-Bu\).
+Translation by \(u_0=\operatorname{arsinh}(B/(2Y))\) gives
+\(2K_{Bw}(2Yw)=e^{-(A'-Bu_0)w}{\cal J}(w)\),
+where \(A'=\sqrt{B^2+4ar}\) and
+\[
+ {\cal J}(w)=\int_{\mathbb R} e^{-wS(u)}du,\qquad
+ S(u)=A'(\cosh u-1)+B(\sinh u-u).
+\]
+See \cite[Sections 5.5, 10.25, 10.27 and 10.32]{dlmf}.
+The gamma prefactor after removal of the factor 2 is
+\(\sqrt a \exp(D_0w)R(w)/R(aw)\), where
+\(D_0=(a-1)(1+\tfrac12\log r)-\tfrac B2\log a\).
+By \eqref{en:h-b}, \(A'-Bu_0-D_0=h\). Thus the bracket is
+\(-\sqrt a\,e^{-(h-i\pi)w}\Xi(w)R(w){\cal J}(w)/R(aw)\).
+The difference between the two slow multipliers is the
+separate imaginary-axis integral in \eqref{barnes-split}.
+
+In the bracket just combined, rotate from the imaginary
+ray to angle \(\alpha=\arctan(\pi/h)\); keep the separate
+term on the imaginary ray. For \(\alpha\le\phi\le\pi/2\)
+the projected rate \(h\cos\phi+\pi\sin\phi\) is at least \(\pi\).
+Also \(S(u)\ge Y u^2\), by \(S''(u)=2Y\cosh(u+u_0)\ge2Y\).
+Thus \(|{\cal J}(w)|\le\sqrt{\pi/(Y\Re w)}\).
+The other two ratios stay bounded in this sector, including
+their finite limits at zero. The arc bound has angular factor
+\(\int_\alpha^{\pi/2}(\cos\phi)^{-1/2}d\phi<\infty\) and radial
+factor \(O(T^{N+1/2}e^{-\pi T})\) at infinity or
+\(O(T^{N+1/2})\) at zero. The imaginary boundary agrees with
+the expression from the Bessel connection. This proves the
+rotation with the stated orientation.
+
+Let \(\rho=\sqrt{h^2+\pi^2}\) and
+\(w=(M/\rho)Ue^{i\alpha}\), \(U\sim\operatorname{Gamma}(M,M)\).
+The first term in \eqref{barnes-split} after extraction of its
+positive scalar factor \(\sqrt a\,\sqrt{2\pi/A'}\Gamma(M)\rho^{-M}\)
+and phase \(e^{iM\alpha}\) is
+\(\mathbb E[\Xi(w){\cal R}(w)D_J(w)]\), where
+\({\cal R}(w)=R(w)/R(aw)\), \(D_J(w)=\sqrt{A'w/(2\pi)}{\cal J}(w)\).
+Since \(h_{3/2}(3/4)<0.853\), the hypotheses imply \(a>3/2\).
+By \eqref{en:h-bounds} and
+\(\max_{a>0}(\log(a/2)+1)/a=1/2\), we have \(h/a\le1\).
+Thus \(\rho/a<2.33\). At the integer phase
+\(\alpha\ge\pi/(2M)\), hence \(\rho<2.01 M\).
+Also \(\cos\alpha>0.30\).
+It follows that \(\lambda=A'|w|\ge M U/2.33\).
+
+The paired Gaussian estimate in Appendix~\ref{app:details}
+bounds \(|D_J-1|\) by
+\begin{equation}\label{en:barnes-gauss-error}
+ \frac{2.922+34.657}{\lambda}
+ +\frac{4 e^{-0.30\lambda/8}}{0.30\sqrt{2\pi\lambda}}
+ +\frac{2 e^{-0.10(0.30)\lambda}}{0.39(0.30)\sqrt{2\pi\lambda}} .
+\end{equation}
+In the first two Gaussian moments use \(0.048u^4\) and
+\(0.19|u|^3\) as the even and odd remainders, with the
+odd term cancelling to first order. For \(U\ge3/4\) the
+bound is \(<0.31\).
+On \(|u|\le1\) use \(S(u)/A'\ge u^2/3\), and on
+\(|u|\ge1\) use \(S(u)/A'\ge e^{-1}|u|\). Integrating gives
+\(|D_J|\le3+8/\sqrt\lambda\le3+U^{-1/2}\).
+For the periodic quotient,
+\[
+ |\Xi(w)-1|\le\frac{2\pi|w|}{e^{2\pi a\Im w}-1}
+ \le\frac{\rho}{\pi a}<0.75.
+\]
+The numerator is bounded by integrating the exponential
+derivative along the segment from zero. On \(U\ge3/4\) use
+\(2\pi a\Im w>2\pi^2(3/4)/(2.33\cdot2.01)\) and bound the
+numerator by 2. This gives \(|\Xi-1|<0.09\).
+
+By \eqref{en:binet} the argument of \({\cal R}\) has modulus at most
+\(\alpha/2\), so \(\Re{\cal R}>0.80|{\cal R}|\).
+For \({\cal R}_0={\cal R}((M/\rho)e^{i\alpha})\),
+\(|{\cal R}_0|\ge e^{-\alpha}>0.28\) by the positive real ratio
+and rotation. Radial log-derivative bounds give
+\(\min(U,U^{-1})\le|{\cal R}/{\cal R}_0|
+\le\max(U,U^{-1})\).
+For \(U\ge3/4\), \(|\Xi D_J-1|<0.428\),
+so \(\Re(\Xi{\cal R}D_J)>0.37|{\cal R}|\).
+The gamma mass of \([3/4,2]\) exceeds 0.96 by the variance bound,
+and there \(|{\cal R}|\ge|{\cal R}_0|/2\).
+On \(U<3/4\), the modulus is bounded by
+\(7|{\cal R}_0|U^{-2}\). Exponential tilting gives
+\[
+ 7\mathbb E[U^{-2};\,U<3/4]\le
+ 7\frac{M^2}{(M-1)(M-2)}e^{M/4}(4/3)^{-M+2}<10^{-5}.
+\]
+The first expectation therefore has real part greater than
+\(0.17|{\cal R}_0|>0.04\).
+The strict constants are enclosed in
+\texttt{verify\_barnes\_half\_radius.py}.
+
+For the separate term of \eqref{barnes-split}, \(\Xi\) is replaced by
+the factor \(e^{-2\pi t}-1\) at \(w=it\), whose modulus is at most 1.
+Here \(g\le\sqrt2\). Under \(u=\sin\beta_0\), the beta phase
+has second derivative \(2\sec^2\beta_0+g\sin\beta_0>0.58\).
+The segment within \(y^{-1/2}\) of its stationary point has
+length at most \(2/\sqrt y\). On each complement integrate
+\(e^{-iyt_g(\sin\beta_0)}\) by parts using the monotone first
+derivative, with absolute contribution at most
+\(2/(0.58\sqrt y)\). This gives
+\(|{\cal M}_g(iy)|<9/\sqrt y\), and its normalization by
+\(A_g\sqrt\pi(iy)^{-1/2}\) has modulus less than 7, since
+\(A_g=(1+g^2)^{-1/4}\).
+On the imaginary axis \(|R(it)|^2=(1-e^{-2\pi t})^{-1}\), so
+\(|R(it)/R(ait)|\le1+t^{-1/2}\) and
+\(|R(iBt)/R(2iBt)|\le\sqrt2\).
+The slow sine factor contributes
+\(e^{-\pi at}/(1-e^{-2\pi at})\) after the common constants,
+with \((1-e^{-2\pi at})^{-1}\le1+t^{-1}\).
+Thus after extraction of \(\sqrt a\,\sqrt{2\pi/A'}\,t^{-1/2}
+ e^{-\pi at}\) the envelope is \(50(1+t^{-2})\), by
+\((1+t^{-1/2})(1+t^{-1})\le4(1+t^{-2})\).
+The resulting relative bound is
+\[
+ 50\left(\frac{\rho}{\pi a}\right)^M
+ \left(1+\frac{(\pi a)^2}{(M-1)(M-2)}\right)
+ <50(0.75^M+5\cdot0.75^{M-2})<0.001 .
+\]
+Finally \(e^{iM\alpha}=i(-1)^{N-j}\) at the proposed phase
+point. The separate term is too small to change the sign
+in \eqref{barnes-split}. Multiplying by the prefactor in
+\eqref{twowaves} gives sign \((-1)^{j+1}\), completing the sign table.
